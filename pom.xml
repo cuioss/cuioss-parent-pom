@@ -125,7 +125,7 @@
         <maven.surefire_report.plugin.version>3.7.0</maven.surefire_report.plugin.version>
         <!-- Plugin Configuration -->
         <!-- org.codehaus plugins -->
-        <enforcer.extra.rules.version>1.13.0</enforcer.extra.rules.version>
+        <enforcer.extra.rules.version>1.14.0</enforcer.extra.rules.version>
         <buildhelper.maven.plugin.version>3.9.0</buildhelper.maven.plugin.version>
         <buildnumber.maven.plugin.version>3.4.1</buildnumber.maven.plugin.version>
         <versions.maven.plugin.version>2.26.0</versions.maven.plugin.version>
