@@ -303,7 +303,7 @@ means either an out-of-band module patch (`bcprov-jdk18on 1.85.2`) or a shrinkin
 
 The `WAIVERS` map at the top of the script holds blocks left broad on purpose, with the
 reason. `io.smallrye.config:*` is waived today (`smallrye-config-jasypt` 3.17.2 and the
-discontinued `smallrye-config-converter-json` 3.8.3 lag the 3.18.2 core; neither is on the
+discontinued `smallrye-config-converter-json` 3.8.3 lag the 4.2.2 core; neither is on the
 Quarkus default path). A waiver is a decision — if a waived artifact becomes reachable,
 narrow the block instead of extending the waiver.
 
