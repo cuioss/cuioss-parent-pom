@@ -283,7 +283,7 @@
                                          transitively and the wildcard compared 2.0.2.Final against
                                          the 6.2.18.Final core, which no dependencyManagement pin can
                                          reconcile. The list is resteasy-bom membership (6.2.18.Final,
-                                         a superset of 7.0.4.Final); add new RESTEasy modules there,
+                                         a superset of 7.0.5.Final); add new RESTEasy modules there,
                                          never resteasy-tracing-api. -->
                                     <requireSameVersions>
                                         <dependencies>
