@@ -37,7 +37,7 @@ TIMEOUT = 30
 WAIVERS = {
     "io.smallrye.config:*": (
         "smallrye-config-jasypt (3.17.2) and smallrye-config-converter-json (3.8.3, "
-        "discontinued) lag the 3.18.2 core. Neither is on the Quarkus default path, so "
+        "discontinued) lag the 4.2.2 core. Neither is on the Quarkus default path, so "
         "the block is left broad deliberately; narrow it if either becomes reachable."
     ),
 }

@@ -55,7 +55,7 @@
              Central, by .github/scripts/check-quarkus-alignment.py - run on every PR by
              .github/workflows/quarkus-alignment.yml and again as a needs: guard on the
              release job. -->
-        <version.microprofile.config.impl.smallrye>3.17.2</version.microprofile.config.impl.smallrye>
+        <version.microprofile.config.impl.smallrye>4.2.2</version.microprofile.config.impl.smallrye>
         <version.microprofile.rest-client>4.0</version.microprofile.rest-client>
         <version.microprofile.context-propagation>1.3</version.microprofile.context-propagation>
         <version.microprofile.context-propagation.impl.smallrye>2.4.0</version.microprofile.context-propagation.impl.smallrye>
