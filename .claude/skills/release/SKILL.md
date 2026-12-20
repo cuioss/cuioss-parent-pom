@@ -107,9 +107,14 @@ legacy JDK lines version independently, and `quarkus-bom` manages `bc-fips` alon
 
 **Do not rely on the canary for mode 3.** Coverage there is incidental: when this was
 investigated, `cui-reference-documentation` resolved RESTEasy on the **7.x** line — where
-`resteasy-jackson2-provider` still marks `resteasy-tracing-api` `<optional>true</optional>`,
-so the break was invisible — and resolved **zero** `org.bouncycastle` artifacts. Check (c)
-is metadata-based and needs no consumer, which is why it is the reliable one.
+`resteasy-jackson2-provider` marked `resteasy-tracing-api` `<optional>true</optional>` up to
+`7.0.2.Final`, so the break was invisible — and resolved **zero** `org.bouncycastle`
+artifacts. Check (c) is metadata-based and needs no consumer, which is why it is the reliable
+one.
+
+`7.0.3.Final` dropped that flag again. The dependency still resolves: its version comes from
+the provider's parent chain (`resteasy-dependencies` BOM, `2.0.2.Final`), so a wildcard block
+would now see the split — which is why the block stays enumerated.
 
 #### (a) Quarkus alignment — smallrye-config
 
