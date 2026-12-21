@@ -13,7 +13,7 @@ To update the Maven Wrapper scripts (mvnw, mvnw.cmd, .mvn/wrapper), run the foll
 
 [source,shell]
 ----
-./mvnw wrapper:wrapper -Dmaven=3.9.6
+./mvnw wrapper:wrapper -Dmaven=3.9.16
 ----
 
 This uses the official `org.apache.maven.plugins:maven-wrapper-plugin`. The wrapper is configured with `distributionType=only-script`.
@@ -23,12 +23,12 @@ This uses the official `org.apache.maven.plugins:maven-wrapper-plugin`. The wrap
 This project implements several measures to ensure reproducible builds. The following practices are already in place:
  
 * All plugin and dependency versions are pinned in all `pom.xml` files. No LATEST, RELEASE, or version ranges are used.
-* The Maven Wrapper is present (`mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties`) and pins Maven `3.9.6`.
+* The Maven Wrapper is present (`mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties`) and pins Maven `3.9.16`.
 * Java version is set explicitly in the root `pom.xml`, inherited by all modules:
 
 [source,xml]
 ----
-<maven.compiler-plugin.release>21</maven.compiler-plugin.release>
+<maven.compiler.release>25</maven.compiler.release>
 ----
 
 * Reproducibility configuration is set for JAR/WAR plugins in all modules:
@@ -40,7 +40,7 @@ This project implements several measures to ensure reproducible builds. The foll
  
 * No non-deterministic resource filtering is used (no timestamp, hostname, or environment injection in resources).
 * All GitHub Actions in `.github/workflows/` are pinned by commit hash (uses: `...@<commit-sha>`).
-* The build environment is documented: builds are tested on Linux with `Java 21` and Maven `3.9.6` using `./mvnw`.
+* The build environment is documented: builds are tested on Linux with `Java 25` and `Java 27` and Maven `3.9.16` using `./mvnw`.
 
 == Pre-Commit Profile
 

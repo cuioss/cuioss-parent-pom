@@ -78,8 +78,8 @@ cui-parent-pom (root)
 
 ### Critical Configuration
 
-1. **Java Version**: Requires Java 21 or higher (enforced by maven-enforcer-plugin)
-2. **Maven Version**: Requires Maven 3.8.0+ (3.9.6 via the `maven-wrapper-plugin`, `distributionType=only-script`)
+1. **Java Version**: Requires Java 25 or higher (enforced by maven-enforcer-plugin)
+2. **Maven Version**: Requires Maven 3.8.0+ (3.9.16 via the `maven-wrapper-plugin`, `distributionType=only-script`)
 3. **License Headers**: Apache 2.0 license in regular comment style (`/* */`), stamped by the mycila `license-maven-plugin` as an open range, `${project.inceptionYear}-present`. Two rules go with this:
    - Do not remove the explicit `<year>` override. The plugin binds `${year}` to `project.inceptionYear`, *not* to the current year, so dropping it silently restamps every descendant's headers with the inception year alone.
    - **Every descendant project must declare its own `<inceptionYear>`.** It is an inherited POM element, so a project that omits it reports this parent's inception year and stamps a copyright year predating its own first commit.
