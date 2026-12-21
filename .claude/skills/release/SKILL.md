@@ -33,7 +33,7 @@ Central deploy, GitHub release creation, and — because `pages.deploy-at-releas
 documentation pages deploy.
 
 This is a **POM-and-BOM aggregator** — there is no Java source, no tests, and no
-integration/e2e suites. Two PR gating checks run: the **Maven Build** matrix (Java 21) and
+integration/e2e suites. Two PR gating checks run: the **Maven Build** matrix (Java 25/27) and
 **Quarkus Alignment** (the smallrye-config/Quarkus pairing from Step 2b, run again by CI).
 
 Observed timings:

@@ -132,8 +132,9 @@
         <exec.maven.plugin.version>3.8.0</exec.maven.plugin.version>
         <!-- jandex plugin -->
         <jandex.smallrye.maven.plugin.version>3.6.1</jandex.smallrye.maven.plugin.version>
-        <!-- Maven compiler Plugin -->
-        <maven.compiler-plugin.release>21</maven.compiler-plugin.release>
+        <!-- Maven compiler Plugin. Uses the standard Maven compiler property so descendant
+             projects can override it with the usual convention; 25 is the baseline. -->
+        <maven.compiler.release>25</maven.compiler.release>
         <!-- Sonatype -->
         <sonar.organization>cuioss-github</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
@@ -184,7 +185,7 @@
                             </annotationProcessorPath>
                         </annotationProcessorPaths>
                         <!-- Use release instead of source/target to properly handle modules -->
-                        <release>${maven.compiler-plugin.release}</release>
+                        <release>${maven.compiler.release}</release>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -230,11 +231,11 @@
                                         </message>
                                     </requireMavenVersion>
                                     <requireJavaVersion>
-                                        <version>[21,)</version>
+                                        <version>[25,)</version>
                                         <message>Invalid Java Version.
                                             Make sure
                                             you have the latest
-                                            patch of Java21.
+                                            patch of Java 25.
                                             Current
                                             version: ${java.version}
                                         </message>

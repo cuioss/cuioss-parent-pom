@@ -41,7 +41,7 @@
                     <version>${maven.javadoc.plugin.version}</version>
                     <configuration>
                         <sourcepath>src/main/java</sourcepath>
-                        <release>${maven.compiler-plugin.release}</release>
+                        <release>${maven.compiler.release}</release>
                         <linksource>true</linksource>
                         <quiet>true</quiet>
                         <notimestamp>true</notimestamp>
@@ -295,20 +295,28 @@
                                 <recipe>de.cuioss.rewrite.logging.CuiLogRecordPatternRecipe</recipe>
                                 <recipe>de.cuioss.rewrite.logging.InvalidExceptionUsageRecipe</recipe>
 
-                                <!-- Java 21 migration and modernization (fixes #1089) -->
-                                <!-- UpgradeToJava21 includes all Java 8->11->17->21 code migrations -->
-                                <!-- including: UseTextBlocks, InstanceOfPatternMatch, SwitchExpressions, -->
-                                <!-- SequencedCollection, and build plugin upgrades -->
-                                <recipe>org.openrewrite.java.migrate.UpgradeToJava21</recipe>
-
-                                <!-- Not included in UpgradeToJava21 -->
+                                <!-- Java 25 build target and safe Java 25 migrations.
+                                     The UpgradeToJava21 and UpgradeToJava25 composites are intentionally
+                                     excluded: UpgradeToJava25 contains UpgradeToJava21 -> UpgradeToJava17 ->
+                                     Java8toJava11, which reaches RenameUnderscoreIdentifier. That recipe
+                                     rewrites Java 22+ unnamed variables (catch (X _)) into non-parsing source.
+                                     The composites also upgrade plugin versions and run JavaUtilAPIs, whose
+                                     transitive UseMapOf emits non-compiling output (nulls in Map.of(), missing
+                                     HashMap import) - see TokenSheriff PR #577, API-Sheriff, and pm-mcp-parent.
+                                     Use UpgradeBuildToJava25 and the individual Java 25 recipes instead. -->
+                                <recipe>org.openrewrite.java.migrate.UpgradeBuildToJava25</recipe>
                                 <recipe>org.openrewrite.java.migrate.RemoveSecurityManager</recipe>
-                                <!-- JavaUtilAPIs intentionally excluded: its transitive UseMapOf recipe produces -->
-                                <!-- broken, non-compiling output - rewrites LinkedHashMap put-chains into -->
-                                <!-- new HashMap<>(Map.of(...)) without importing HashMap, feeds nulls into -->
-                                <!-- null-intolerant Map.of(), and discards insertion-ordering guarantees. -->
-                                <!-- OpenRewrite offers no per-sub-recipe exclusion, so the whole composite is dropped. -->
-                                <!-- See TokenSheriff PR #577 for the downstream failure modes this prevents. -->
+                                <recipe>org.openrewrite.java.migrate.AccessController</recipe>
+                                <recipe>org.openrewrite.java.migrate.RemoveSecurityPolicy</recipe>
+                                <recipe>org.openrewrite.java.migrate.SystemGetSecurityManagerToNull</recipe>
+                                <recipe>org.openrewrite.java.migrate.MigrateZipErrorToZipException</recipe>
+                                <recipe>org.openrewrite.java.migrate.lang.MigrateProcessWaitForDuration</recipe>
+                                <recipe>org.openrewrite.java.migrate.util.MigrateInflaterDeflaterToClose</recipe>
+                                <recipe>org.openrewrite.java.migrate.util.MigrateStringReaderToReaderOf</recipe>
+                                <!-- ReplaceSystemOutWithIOPrint intentionally excluded: libraries should not
+                                     receive IO.println churn (JEP 512), and review tooling treats the implicitly
+                                     imported java.lang.IO poorly. UpgradePluginsForJava25 is also excluded;
+                                     plugin versions are managed deliberately in cui-parent-pom. -->
                                 <!-- <recipe>org.openrewrite.java.migrate.util.JavaUtilAPIs</recipe> -->
 
                                 <!-- Code organization -->
@@ -350,7 +358,7 @@
                         <version>${maven.javadoc.plugin.version}</version>
                         <configuration>
                             <sourcepath>src/main/java</sourcepath>
-                            <release>${maven.compiler-plugin.release}</release>
+                            <release>${maven.compiler.release}</release>
                             <linksource>true</linksource>
                             <quiet>true</quiet>
                             <notimestamp>true</notimestamp>

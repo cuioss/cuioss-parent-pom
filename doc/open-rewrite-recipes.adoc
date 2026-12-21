@@ -1,6 +1,10 @@
 = OpenRewrite Recipes
 
 This document describes the OpenRewrite recipes used in the project for code modernization and formatting.
+The recipes target the Java 25 baseline. The `UpgradeToJava21` and `UpgradeToJava25` composites are intentionally
+excluded because they contain `RenameUnderscoreIdentifier` (which rewrites Java 22+ unnamed variables into non-parsing
+source) and `JavaUtilAPIs` (whose `UseMapOf` produces non-compiling output). The build target is moved to Java 25 with
+`UpgradeBuildToJava25`, and the remaining Java 25 migration recipes are listed individually.
 
 == Pre-Commit Profile
 
@@ -23,9 +27,15 @@ This profile applies all the recipes listed below and also manages license heade
     <recipe>de.cuioss.rewrite.logging.CuiLoggerStandardsRecipe</recipe>
     <recipe>de.cuioss.rewrite.logging.CuiLogRecordPatternRecipe</recipe>
     <recipe>de.cuioss.rewrite.logging.InvalidExceptionUsageRecipe</recipe>
-    <recipe>org.openrewrite.java.migrate.UpgradeToJava21</recipe>
+    <recipe>org.openrewrite.java.migrate.UpgradeBuildToJava25</recipe>
     <recipe>org.openrewrite.java.migrate.RemoveSecurityManager</recipe>
-    <recipe>org.openrewrite.java.migrate.util.JavaUtilAPIs</recipe>
+    <recipe>org.openrewrite.java.migrate.AccessController</recipe>
+    <recipe>org.openrewrite.java.migrate.RemoveSecurityPolicy</recipe>
+    <recipe>org.openrewrite.java.migrate.SystemGetSecurityManagerToNull</recipe>
+    <recipe>org.openrewrite.java.migrate.MigrateZipErrorToZipException</recipe>
+    <recipe>org.openrewrite.java.migrate.lang.MigrateProcessWaitForDuration</recipe>
+    <recipe>org.openrewrite.java.migrate.util.MigrateInflaterDeflaterToClose</recipe>
+    <recipe>org.openrewrite.java.migrate.util.MigrateStringReaderToReaderOf</recipe>
     <recipe>org.openrewrite.java.OrderImports</recipe>
     <recipe>org.openrewrite.java.RemoveUnusedImports</recipe>
     <recipe>org.openrewrite.java.ShortenFullyQualifiedTypeReferences</recipe>

@@ -7,13 +7,14 @@
 == Status
 
 image:https://github.com/cuioss/cuioss-parent-pom/actions/workflows/maven.yml/badge.svg[Java CI with Maven,link=https://github.com/cuioss/cuioss-parent-pom/actions/workflows/maven.yml]
+image:https://img.shields.io/badge/Java-25-ed8b00[Java 25,link=https://openjdk.org/projects/jdk/25/]
 image:http://img.shields.io/:license-apache-blue.svg[License,link=http://www.apache.org/licenses/LICENSE-2.0.html]
 image:https://img.shields.io/maven-central/v/de.cuioss/cui-parent-pom.svg?label=Maven%20Central["Maven Central", link="https://central.sonatype.com/artifact/de.cuioss/cui-parent-pom"]
 
 == What is it?
 
 Parent pom for cui-open-source-projects. It defines and configures a number of maven-plugins, unifying the descendant modules.
-It aims at modules being at least Java 21. It defines the sonatype-repositories as read and deploy repositories.
+It aims at modules being at least Java 25. It defines the sonatype-repositories as read and deploy repositories.
 
 Maven-site result can be found https://cuioss.github.io/cui-parent-pom/[Project-Home-Page]
 
