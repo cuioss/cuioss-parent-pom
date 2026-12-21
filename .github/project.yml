@@ -7,8 +7,8 @@ release:
   create-github-release: true
 
 maven-build:
-  java-versions: '["21","27"]'
-  java-version: '21'
+  java-versions: '["25","27"]'
+  java-version: '25'
   enable-snapshot-deploy: true
   maven-profiles-release: 'release-pom'
   npm-cache: false
