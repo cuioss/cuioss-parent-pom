@@ -2,8 +2,8 @@ name: cui parent pom
 description: Parent pom for all CUI-OSS projects
 
 release:
-  current-version: 1.8.0
-  next-version: 1.7-SNAPSHOT
+  current-version: 2.0.0
+  next-version: 2.0-SNAPSHOT
   create-github-release: true
 
 maven-build:
