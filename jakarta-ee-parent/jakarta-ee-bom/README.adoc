@@ -2,7 +2,7 @@
 
 Bundles the Jakarta EE APIs, JSF and the CDI test dependencies. This Bill of Materials (BOM) provides managed dependencies for Jakarta EE applications, including JSF components and related libraries.
 
-NOTE: Formerly named `java-ee-10-bom`. The APIs are at Jakarta EE 11 level (for example web-api `11.0.0`, servlet `6.1.0`, CDI `4.1.0`, Jakarta REST `4.0.0`). The name deliberately carries no version, so that it stays valid when the EE level moves.
+NOTE: Formerly named `java-ee-10-bom`, which was published up to and including 2.1.0 (see link:../README.adoc[Migrating from the former names]). The APIs are at Jakarta EE 11 level (for example web-api `11.0.0`, servlet `6.1.0`, CDI `4.1.0`, Jakarta REST `4.0.0`). The name deliberately carries no version, so that it stays valid when the EE level moves.
 
 This module is part of the link:../README.adoc[jakarta-ee-parent] module.
 

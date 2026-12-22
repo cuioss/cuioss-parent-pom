@@ -53,8 +53,7 @@ cui-parent-pom (root)
     ├── jakarta-ee-bom (Jakarta EE 11 APIs, JSF, Weld; formerly java-ee-10-bom)
     │   └── quarkus-bom (JSF-on-Quarkus extensions, not the platform)
     ├── microprofile-bom (MicroProfile, SmallRye, RESTEasy; for projects without the Quarkus platform)
-    ├── jakarta-ee-orthogonal (Cross-cutting EE concerns; formerly java-ee-orthogonal)
-    └── java-ee-10-bom, java-ee-orthogonal (Deprecated aliases importing their successors)
+    └── jakarta-ee-orthogonal (Cross-cutting EE concerns; formerly java-ee-orthogonal)
 ```
 
 ### Key Design Patterns

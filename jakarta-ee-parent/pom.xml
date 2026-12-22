@@ -13,8 +13,5 @@
         <module>jakarta-ee-bom</module>
         <module>jakarta-ee-orthogonal</module>
         <module>microprofile-bom</module>
-        <!-- Deprecated aliases for the former names. Remove with the next major version. -->
-        <module>java-ee-10-bom</module>
-        <module>java-ee-orthogonal</module>
     </modules>
 </project>
