@@ -116,7 +116,7 @@ one.
 the provider's parent chain (`resteasy-dependencies` BOM, `2.0.2.Final`), so a wildcard block
 would now see the split — which is why the block stays enumerated.
 
-#### (a) Quarkus alignment — smallrye-config
+#### (a) Quarkus alignment — smallrye-config and RESTEasy
 
 `java-ee-10-bom` pins `io.smallrye.config:*`, and `quarkus-bom` inherits `java-ee-10-bom` as
 its **parent**, so those pins win over the `io.quarkus:quarkus-bom` it imports. The version
@@ -147,9 +147,11 @@ python3 .github/scripts/check-quarkus-alignment.py --repo .
 ```
 
 ```
-quarkus            3.39.3   (cui-java-bom/cui-java-parent/cui-quarkus-parent/pom.xml)
-quarkus expects    io.smallrye.config 3.17.2
-declared           3.17.2   (java-ee-bom/java-ee-10-bom/pom.xml)
+quarkus            4.0.2.1   (cui-java-bom/cui-java-parent/cui-quarkus-parent/pom.xml)
+quarkus expects    io.smallrye.config 4.2.2
+declared           4.2.2   (java-ee-bom/java-ee-10-bom/pom.xml)
+quarkus expects    org.jboss.resteasy 7.0.5.Final
+declared           7.0.5.Final   (java-ee-bom/java-ee-10-bom/pom.xml)
 
 ALIGNED
 ```
@@ -180,7 +182,7 @@ Quarkus consumer declares it locally and is checked against **its own** Quarkus,
 repo's. Removing that local property is not an option; it fails with
 `Unresolveable build extension`.
 
-`io.smallrye.config:*` is in `dependabot ignore` precisely because no automated bump can
+`io.smallrye.config:*` and `org.jboss.resteasy:*` are in `dependabot ignore` precisely because no automated bump can
 reason about this coupling — it must move together with `version.quarkus`. If you see a
 Dependabot PR raising it anyway, that ignore entry has been lost; restore it.
 

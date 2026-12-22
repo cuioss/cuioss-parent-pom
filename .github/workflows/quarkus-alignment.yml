@@ -1,7 +1,7 @@
-# Asserts that java-ee-10-bom's <version.microprofile.config.impl.smallrye> equals the
-# smallrye-config release io.quarkus:quarkus-bom:<version.quarkus> manages.
+# Asserts that java-ee-10-bom's smallrye-config and RESTEasy pins equal the releases
+# io.quarkus:quarkus-bom:<version.quarkus> manages.
 #
-# Why a dedicated gate: the two values are hand-maintained in different modules and
+# Why a dedicated gate: these values are hand-maintained in different modules and
 # nothing in the build couples them. This repo has no Java source and resolves no
 # dependencies, so `mvnw verify` is green for a wrong pair; the requireSameVersions
 # enforcer is correctly silent too, because nothing is split. A wrong pair only shows up
@@ -39,7 +39,7 @@ permissions:
 
 jobs:
   check:
-    name: smallrye-config matches the Quarkus platform
+    name: smallrye-config and RESTEasy match the Quarkus platform
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -61,11 +61,11 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
 
       # Exit 0 aligned, 1 misaligned, 2 could not determine. Only 0 passes: an
       # unresolvable check (network failure, missing coordinate) is a blocker, never a
       # pass - that is the whole point of gating on it.
-      - name: Check smallrye-config against the Quarkus platform
+      - name: Check the pinned families against the Quarkus platform
         run: python3 .github/scripts/check-quarkus-alignment.py --repo .
