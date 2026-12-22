@@ -174,11 +174,9 @@ python3 .github/scripts/check-quarkus-alignment.py \
   --repo ~/git/cui-reference-documentation --check-resolved
 ```
 
-Consumers cannot inherit `version.quarkus` — Maven does not propagate properties from
-*imported* BOMs, and `quarkus-maven-plugin` needs the value as a build extension — so each
-Quarkus consumer declares it locally and is checked against **its own** Quarkus, not this
-repo's. Removing that local property is not an option; it fails with
-`Unresolveable build extension`.
+Quarkus consumers inherit `version.quarkus` from `cui-quarkus-parent`, and the script reads it
+through the effective POM. A consumer may override the property as an emergency pin, so it is
+checked against **its own** Quarkus, not this repo's.
 
 `io.smallrye.config:*` is in `dependabot ignore` precisely because no automated bump can
 reason about this coupling — it must move together with `version.quarkus`. If you see a
@@ -326,23 +324,22 @@ Branch prefix **must** be a CI-accepted prefix (`main`, `feature/*`, `fix/*`, `c
 git checkout -b chore/release_<version>
 ```
 
-### Step 5 — Update `.github/project.yml` and the README sample version
+### Step 5 — Update `.github/project.yml` and the README sample versions
 1. Edit the `release` block in `.github/project.yml`:
    - `current-version:` → the release version from Step 1
    - `next-version:` → **unchanged**
-2. Update the parent-version sample in **`README.adoc`** (the `<version>…</version>` under the
-   `cui-java-parent` `<parent>` in the "Usage for Standard java-modules" snippet) to the new
-   release version, so the published docs show the released parent version. Then check for any
-   other stale references to the previous version in docs:
+2. Update every parent-version sample in the docs to the new release version. They live in
+   `README.adoc` and in several module READMEs, so find them instead of listing them:
    ```bash
-   grep -rn "<previous-version>" --include="*.adoc" .   # e.g. 1.4.5 — update sample references
+   git grep -nF "<previous-version>" -- '*.adoc'   # e.g. 2.0.1
    ```
+   Leave statements about history (such as "up to and including 2.0.1") as they are.
    Do **not** touch `version.cui.parent` in `pom.xml` — the release plugin bumps it
    automatically via `preparationGoals`.
 
 ### Step 6 — Commit, push, open PR
 ```bash
-git add .github/project.yml README.adoc
+git add .github/project.yml '*.adoc'
 git commit -m "chore(release): prepare release <version>"
 git push -u origin chore/release_<version>
 gh pr create --repo cuioss/cuioss-parent-pom --base main \
