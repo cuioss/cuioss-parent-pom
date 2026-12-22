@@ -100,7 +100,7 @@
     </repositories>
 
     <properties>
-        <version.cui.parent>2.0.1</version.cui.parent>
+        <version.cui.parent>2.0.2</version.cui.parent>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <!-- Default empty argLine so Surefire's @{argLine} late replacement resolves even without
@@ -157,7 +157,7 @@
         <rewrite-testing-frameworks.version>3.44.0</rewrite-testing-frameworks.version>
         <rewrite-migrate-java.version>3.42.1</rewrite-migrate-java.version>
         <rewrite-static-analysis.version>2.41.1</rewrite-static-analysis.version>
-        <project.build.outputTimestamp>2026-12-22T07:51:51Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-22T11:29:25Z</project.build.outputTimestamp>
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
 
         <cui-open-rewrite.version>2.0.0</cui-open-rewrite.version>
@@ -468,7 +468,9 @@
                     <configuration>
                         <generateReports>${maven.site.plugin.generateReports}</generateReports>
                         <generateSitemap>true</generateSitemap>
-                        <locales>en</locales>
+                        <!-- "default" renders into the site root. An explicit "en" renders into
+                             /en/ instead, which leaves the published site without a start page. -->
+                        <locales>default</locales>
                         <inputEncoding>UTF-8</inputEncoding>
                         <outputEncoding>UTF-8</outputEncoding>
                     </configuration>

@@ -40,7 +40,7 @@ toc::[]
 <parent>
    <groupId>de.cuioss</groupId>
     <artifactId>cui-parent-pom</artifactId>
-    <version>2.0.1</version> <!-- use the latest release -->
+    <version>2.0.2</version> <!-- use the latest release -->
 </parent>
 ----
 
@@ -52,7 +52,7 @@ toc::[]
     <dependencies>
         <dependency>
             <groupId>de.cuioss</groupId>
-            <!-- named java-ee-10-bom up to and including 2.0.1 -->
+            <!-- named java-ee-10-bom up to and including 2.0.2 -->
             <artifactId>jakarta-ee-bom</artifactId>
             <!-- version.cui.parent is set implicitly by cui-parent-pom; override only if needed -->
             <version>${version.cui.parent}</version>
@@ -75,7 +75,7 @@ value and cannot drift apart.
 <parent>
     <groupId>de.cuioss</groupId>
     <artifactId>cui-quarkus-parent</artifactId>
-    <version>2.0.1</version> <!-- use the latest release -->
+    <version>2.0.2</version> <!-- use the latest release -->
 </parent>
 
 <build>
@@ -101,7 +101,7 @@ projects that carry competing BOM imports, and for the supported emergency-pin o
     <parent>
         <groupId>de.cuioss</groupId>
         <artifactId>cui-java-parent</artifactId>
-        <version>2.0.1</version>
+        <version>2.0.2</version>
     </parent>
     <artifactId>cui-java-sample</artifactId>
     <name>cui java sample</name>
