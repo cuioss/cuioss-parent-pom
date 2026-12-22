@@ -2,12 +2,12 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>de.cuioss</groupId>
-        <artifactId>java-ee-bom</artifactId>
+        <artifactId>jakarta-ee-parent</artifactId>
         <version>2.0-SNAPSHOT</version>
     </parent>
-    <artifactId>java-ee-orthogonal</artifactId>
+    <artifactId>jakarta-ee-orthogonal</artifactId>
     <packaging>pom</packaging>
-    <name>java-ee-orthogonal</name>
+    <name>jakarta-ee-orthogonal</name>
     <description>Libraries that are used in the jakarta-ee-context but are agnostic to the actual version</description>
     <properties>
         <version.slf4j>2.0.20</version.slf4j>

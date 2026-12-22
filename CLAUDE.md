@@ -49,10 +49,11 @@ cui-parent-pom (root)
 ├── cui-java-bom (Java dependency management)
 │   └── cui-java-parent (Parent POM for simple Java projects)
 │       └── cui-quarkus-parent (Parent POM for Quarkus projects; supplies version.quarkus)
-└── java-ee-bom (Jakarta EE dependency management)
-    ├── java-ee-10-bom (Jakarta EE 10 module; forward-adopts some EE 11 APIs)
+└── jakarta-ee-parent (Jakarta EE dependency management)
+    ├── jakarta-ee-bom (Jakarta EE APIs, mostly EE 11 level; formerly java-ee-10-bom)
     │   └── quarkus-bom (JSF-on-Quarkus extensions, not the platform)
-    └── java-ee-orthogonal (Cross-cutting EE concerns)
+    ├── jakarta-ee-orthogonal (Cross-cutting EE concerns; formerly java-ee-orthogonal)
+    └── java-ee-10-bom, java-ee-orthogonal (Deprecated aliases importing the renamed BOMs)
 ```
 
 ### Key Design Patterns
@@ -100,7 +101,7 @@ cui-parent-pom (root)
 - `quarkus-alignment.yml` is the exception: a repo-local workflow, not a thin caller. It runs
   `.github/scripts/check-quarkus-alignment.py`, which asserts that
   `version.microprofile.config.impl.smallrye` and `version.org.jboss.resteasy.client`
-  (java-ee-10-bom) equal the smallrye-config and RESTEasy releases
+  (jakarta-ee-bom) equal the smallrye-config and RESTEasy releases
   `io.quarkus:quarkus-bom:${version.quarkus}` manages — a coupling nothing in the
   Maven build can see, because this repo resolves no dependencies. It runs on every PR and on
   the merge queue, and `release.yml` calls it as a `needs:` guard so the release job cannot

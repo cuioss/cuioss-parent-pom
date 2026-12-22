@@ -2,13 +2,13 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>de.cuioss</groupId>
-        <artifactId>java-ee-bom</artifactId>
+        <artifactId>jakarta-ee-parent</artifactId>
         <version>2.0-SNAPSHOT</version>
     </parent>
-    <artifactId>java-ee-10-bom</artifactId>
+    <artifactId>jakarta-ee-bom</artifactId>
     <packaging>pom</packaging>
-    <name>java ee-10-bom</name>
-    <description>Bundles all java ee-10 related dependencies</description>
+    <name>jakarta ee bom</name>
+    <description>Bundles all Jakarta EE related dependencies</description>
     <modules>
         <module>quarkus-bom</module>
     </modules>
@@ -20,7 +20,7 @@
 
         <!-- Java EE-->
         <!-- Servlet / EE api -->
-        <!-- Note: this module (named java-ee-10-bom) forward-adopts Jakarta EE 11 APIs
+        <!-- Note: this module is moving from Jakarta EE 10 to EE 11 and already adopts EE 11 APIs
              (web-api 11.0.0, servlet 6.1.0). Versions are intentional; keep them aligned. -->
         <version.jakarta.ee.web-api>11.0.0</version.jakarta.ee.web-api>
         <version.jakarta.servlet-api>6.1.0</version.jakarta.servlet-api>

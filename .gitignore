@@ -19,3 +19,6 @@ pom.xml.versionsBackup
 # Planning system (managed by /marshall-steward)
 # Runtime state (plans, run-configuration, lessons-learned, memory, logs — managed by plan-marshall)
 .plan/
+
+# Python bytecode of the helper scripts
+__pycache__/

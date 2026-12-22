@@ -1,10 +1,10 @@
-= java ee-10-bom
+= jakarta-ee-bom
 
-Bundles all Jakarta EE 10 related dependencies. This Bill of Materials (BOM) provides managed dependencies for Jakarta EE 10 applications, including JSF components, MicroProfile implementations, and related libraries.
+Bundles all Jakarta EE related dependencies. This Bill of Materials (BOM) provides managed dependencies for Jakarta EE applications, including JSF components, MicroProfile implementations, and related libraries.
 
-NOTE: This module forward-adopts selected Jakarta EE 11 APIs (web-api `11.0.0`, servlet `6.1.0`) while remaining the "EE 10" baseline for CUI projects.
+NOTE: Formerly named `java-ee-10-bom`. Most APIs are at Jakarta EE 11 level (for example web-api `11.0.0`, servlet `6.1.0`, CDI `4.1.0`); Jakarta REST `3.1.0` and Weld 5.1 are still at EE 10 level. The name deliberately carries no version, so that it stays valid when the EE level moves.
 
-This module is part of the link:../README.adoc[java-ee-bom] module.
+This module is part of the link:../README.adoc[jakarta-ee-parent] module.
 
 == Usage
 
@@ -16,7 +16,7 @@ To use this BOM in your project, add it to your dependencyManagement section:
     <dependencies>
         <dependency>
             <groupId>de.cuioss</groupId>
-            <artifactId>java-ee-10-bom</artifactId>
+            <artifactId>jakarta-ee-bom</artifactId>
             <version>${version.cui.parent}</version>
             <type>pom</type>
             <scope>import</scope>
@@ -27,7 +27,7 @@ To use this BOM in your project, add it to your dependencyManagement section:
 
 This BOM includes managed dependencies for:
 
-* Jakarta EE 10 Web API
+* Jakarta EE Web API
 * MyFaces JSF Implementation
 * OmniFaces
 * PrimeFaces
