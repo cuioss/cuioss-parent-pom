@@ -72,7 +72,6 @@
                             <exclude>**/*.jsfdia</exclude>
                         </excludes>
                         <archive>
-                            <index>true</index>
                             <manifest>
                                 <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                             </manifest>
@@ -80,12 +79,10 @@
                                 <Automatic-Module-Name>
                                     ${maven.jar.plugin.automatic.module.name}
                                 </Automatic-Module-Name>
+                                <!-- Only values that a rebuild on another machine reproduces -->
                                 <Build-Time>${project.build.outputTimestamp}</Build-Time>
-                                <Build-User>${user.name}</Build-User>
                                 <!--suppress UnresolvedMavenProperty -->
                                 <Build-Maven>Maven ${maven.version}</Build-Maven>
-                                <Build-Java>${java.version}</Build-Java>
-                                <Build-OS>${os.name}</Build-OS>
                                 <!--suppress UnresolvedMavenProperty -->
                                 <Build-Number>${buildNumber}</Build-Number>
                             </manifestEntries>
@@ -102,10 +99,6 @@
             <id>release</id>
             <build>
                 <plugins>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>build-helper-maven-plugin</artifactId>
-                    </plugin>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>buildnumber-maven-plugin</artifactId>
@@ -147,10 +140,6 @@
                 <plugins>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>build-helper-maven-plugin</artifactId>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
                         <artifactId>buildnumber-maven-plugin</artifactId>
                     </plugin>
                     <plugin>
@@ -180,10 +169,6 @@
             <id>javadoc</id>
             <build>
                 <plugins>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>build-helper-maven-plugin</artifactId>
-                    </plugin>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>buildnumber-maven-plugin</artifactId>
@@ -345,19 +330,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>${maven.javadoc.plugin.version}</version>
-                        <configuration>
-                            <sourcepath>src/main/java</sourcepath>
-                            <release>${maven.compiler.release}</release>
-                            <linksource>true</linksource>
-                            <quiet>true</quiet>
-                            <notimestamp>true</notimestamp>
-                            <splitindex>true</splitindex>
-                            <doctitle>${project.name}</doctitle>
-                            <doclint>${maven.javadoc.plugin.doclint}</doclint>
-                            <failOnError>${maven.javadoc.plugin.failOnError}</failOnError>
-                            <legacyMode>${maven.javadoc.plugin.legacyMode}</legacyMode>
-                        </configuration>
                         <executions>
                             <execution>
                                 <id>check-javadocs-pre-commit</id>

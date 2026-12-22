@@ -15,7 +15,7 @@ To use this BOM in your project, add it to your dependencyManagement section:
         <dependency>
             <groupId>de.cuioss</groupId>
             <artifactId>java-ee-orthogonal</artifactId>
-            <version>${version}</version>
+            <version>${version.cui.parent}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -32,7 +32,6 @@ This BOM includes managed dependencies for:
 * Caffeine Cache
 * Apache HttpCore
 * Log4j
-* SmallRye JWT
-* BouncyCastle (bcprov/bcpkix)
+* BouncyCastle (bcprov/bcpkix/bcutil)
 * REST Assured
 * CUI Test Keycloak Integration

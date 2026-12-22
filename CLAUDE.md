@@ -16,8 +16,6 @@ cui-parent-pom is a Maven parent POM for CUI open-source Java projects. It provi
 # Install to local repository
 ./mvnw clean install
 
-# Run pre-commit tasks (license headers + formatting)
-./mvnw -Ppre-commit verify
 ```
 
 ### Releasing
@@ -33,9 +31,6 @@ the generated release notes. Do **not** hand-run `release:prepare`/`release:perf
 
 ### Other Useful Commands
 ```bash
-# Generate PlantUML diagrams (add sources under doc/plantuml/*.puml first)
-./mvnw generate-resources -Pbuild-plantuml
-
 # Generate Maven site
 ./mvnw site:site site:stage
 
@@ -53,9 +48,10 @@ the generated release notes. Do **not** hand-run `release:prepare`/`release:perf
 cui-parent-pom (root)
 ├── cui-java-bom (Java dependency management)
 │   └── cui-java-parent (Parent POM for simple Java projects)
+│       └── cui-quarkus-parent (Parent POM for Quarkus projects; supplies version.quarkus)
 └── java-ee-bom (Jakarta EE dependency management)
     ├── java-ee-10-bom (Jakarta EE 10 module; forward-adopts some EE 11 APIs)
-    │   └── quarkus-bom (Quarkus framework)
+    │   └── quarkus-bom (JSF-on-Quarkus extensions, not the platform)
     └── java-ee-orthogonal (Cross-cutting EE concerns)
 ```
 
@@ -68,13 +64,12 @@ cui-parent-pom (root)
 
 ### Important Profiles
 
-- **pre-commit**: Applies license headers and OpenRewrite formatting
+- **pre-commit**: For descendant projects: license headers, OpenRewrite formatting and a Javadoc check. A no-op here, there is no Java source
 - **coverage**: Local JaCoCo coverage analysis with thresholds
 - **release-pom**: Used for releasing POM-only artifacts (no Java code); the release workflow uses this profile (`maven-profiles-release` in `project.yml`)
 - **release** / **release-snapshot**: Java-artifact release / snapshot profiles
 - **javadoc**: Javadoc generation
 - **sonar**: Enables SonarCloud analysis with JaCoCo coverage
-- **build-plantuml**: Generates PNG images from PlantUML `.puml` sources under `doc/plantuml/`
 
 ### Critical Configuration
 
@@ -91,14 +86,13 @@ cui-parent-pom (root)
 
 1. **Adding Dependencies**: Define versions as properties in the appropriate BOM module
 2. **Plugin Configuration**: Add to pluginManagement in root POM with version property
-3. **License Headers**: Run `./mvnw -Ppre-commit verify` before committing to ensure proper headers
-4. **Validating Changes**: Always run `./mvnw verify` to ensure all modules build correctly
-5. **Module Structure**: New modules should follow the existing hierarchy pattern
+3. **Validating Changes**: Always run `./mvnw verify` to ensure all modules build correctly
+4. **Module Structure**: New modules should follow the existing hierarchy pattern
 
 ### CI/CD Integration
 
 - GitHub Actions workflows are **thin callers** to the reusable workflows in
-  `cuioss/cuioss-organization` (pinned by SHA, currently `v0.7.0`). Per-repo configuration
+  `cuioss/cuioss-organization` (pinned by SHA, currently `v0.47.0`). Per-repo configuration
   lives in `.github/project.yml`.
   - `maven.yml` → `reusable-maven-build.yml` (build + Sonar + snapshot deploy; path filtering handled inside the reusable workflow)
   - `release.yml` → `reusable-maven-release.yml` (triggered by a merged `project.yml` change)

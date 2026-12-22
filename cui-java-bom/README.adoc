@@ -17,7 +17,7 @@ To use this BOM in your project, add it to your dependencyManagement section:
         <dependency>
             <groupId>de.cuioss</groupId>
             <artifactId>cui-java-bom</artifactId>
-            <version>${version}</version>
+            <version>${version.cui.parent}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -35,8 +35,10 @@ This BOM includes managed dependencies for:
 * CUI Core UI Model
 * CUI HTTP
 * Testing frameworks:
-  * JUnit 5
+  * JUnit 6 (Jupiter and Platform)
   * Hamcrest
   * EasyMock
   * CUI Test utilities (generator, value-objects, juli-logger, mockwebserver-junit5)
   * Awaitility
+  * ArchUnit
+* JMH

@@ -3,7 +3,7 @@
 :toclevels: 3
 :sectnumlevels: 1
 
-This document contains information about building the project, including Maven wrapper updates, reproducible builds, and PlantUML diagrams.
+This document contains information about building the project, including Maven wrapper updates and reproducible builds.
 
 toc::[]
 
@@ -31,7 +31,7 @@ This project implements several measures to ensure reproducible builds. The foll
 <maven.compiler.release>25</maven.compiler.release>
 ----
 
-* Reproducibility configuration is set for JAR/WAR plugins in all modules:
+* `cui-java-parent` writes only reproducible values into the JAR manifest (no user, operating system or JDK patch level):
 
 [source,xml]
 ----
@@ -44,7 +44,7 @@ This project implements several measures to ensure reproducible builds. The foll
 
 == Pre-Commit Profile
 
-The project includes a convenient `pre-commit` profile that combines license header management and code formatting using OpenRewrite in a single command:
+`cui-java-parent` offers its descendants a `pre-commit` profile that combines license header management and code formatting using OpenRewrite in a single command:
 
 [source,shell]
 ----
@@ -55,46 +55,8 @@ This profile performs the following tasks:
 
 1. Adds or updates Apache 2.0 license headers to source files
 2. Applies all configured OpenRewrite recipes for code modernization and formatting
+3. Checks the Javadoc
+
+It has no effect in this repository, which contains no Java source.
 
 See link:open-rewrite-recipes.adoc[OpenRewrite Recipes] for the full list of recipes applied.
-
-== PlantUML Diagrams
-
-This project uses PlantUML for creating diagrams in the documentation. To ensure compatibility with GitHub's rendering capabilities, we follow these practices:
-
-=== PlantUML File Structure
-
-All PlantUML diagrams are stored in separate files under the `/doc/plantuml/` directory with the `.puml` extension. This separation allows for:
-
-* Better version control of diagrams
-* Easier maintenance and updates
-* Compatibility with GitHub's rendering limitations
-* Generation of PNG images for documentation
-
-Each PlantUML file should include the following directive at the beginning to ensure it can be rendered without requiring a local Graphviz installation:
-
-[source]
-----
-@startuml
-' Configure PlantUML to use its own rendering engine
-!pragma layout smetana
-...
-@enduml
-----
-
-The `!pragma layout smetana` directive tells PlantUML to use its own internal rendering engine (Smetana) instead of relying on Graphviz, which eliminates the dependency on the local filesystem.
-
-=== Generating PNG Images
-
-To generate PNG images from PlantUML files, use the `build-plantuml` Maven profile:
-
-[source,bash]
-----
-./mvnw generate-resources -Pbuild-plantuml
-----
-
-This command will:
-
-1. Process all `.puml` files in the `/doc/plantuml/` directory
-2. Generate corresponding PNG images with the same base name
-3. Place the generated images in the same directory

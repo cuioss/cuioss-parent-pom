@@ -17,7 +17,7 @@ To use this BOM in your project, add it to your dependencyManagement section:
         <dependency>
             <groupId>de.cuioss</groupId>
             <artifactId>java-ee-10-bom</artifactId>
-            <version>${version}</version>
+            <version>${version.cui.parent}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -36,4 +36,4 @@ This BOM includes managed dependencies for:
 * RESTEasy
 * Parsson (Jakarta JSON implementation)
 
-Quarkus dependencies are managed separately in the link:quarkus-bom/README.adoc[quarkus-bom] submodule.
+The Quarkus platform comes from link:../../cui-java-bom/cui-java-parent/cui-quarkus-parent/README.adoc[cui-quarkus-parent]; the link:quarkus-bom/README.adoc[quarkus-bom] submodule only adds the JSF-on-Quarkus extensions.

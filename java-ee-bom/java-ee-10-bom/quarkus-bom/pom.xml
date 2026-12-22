@@ -8,7 +8,7 @@
     <artifactId>quarkus-bom</artifactId>
     <packaging>pom</packaging>
     <name>cuioss quarkus jsf extensions bom</name>
-    <description>Bundles the JSF-on-Quarkus extensions (MyFaces, OmniFaces, PrimeFaces).
+    <description>Bundles the JSF-on-Quarkus extensions (MyFaces, OmniFaces).
         Import ALONGSIDE de.cuioss:cui-quarkus-parent, which supplies the Quarkus platform itself.
     </description>
 
@@ -45,7 +45,6 @@
 
     <properties>
         <version.omnifaces.quarkus>6.5.5.8</version.omnifaces.quarkus>
-        <version.primefaces.quarkus>4.16.5</version.primefaces.quarkus>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -59,12 +58,6 @@
                 <groupId>io.quarkiverse.omnifaces</groupId>
                 <artifactId>quarkus-omnifaces</artifactId>
                 <version>${version.omnifaces.quarkus}</version>
-                <scope>runtime</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.quarkiverse.primefaces</groupId>
-                <artifactId>quarkus-primefaces</artifactId>
-                <version>${version.primefaces.quarkus}</version>
                 <scope>runtime</scope>
             </dependency>
         </dependencies>
