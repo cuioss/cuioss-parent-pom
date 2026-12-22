@@ -43,7 +43,7 @@
          ============================================================================ -->
 
     <properties>
-        <version.omnifaces.quarkus>6.5.5.8</version.omnifaces.quarkus>
+        <version.omnifaces.quarkus>6.5.5.9</version.omnifaces.quarkus>
     </properties>
     <dependencyManagement>
         <dependencies>
