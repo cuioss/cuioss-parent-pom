@@ -1,0 +1,41 @@
+= microprofile-bom
+
+Bundles MicroProfile, SmallRye and RESTEasy. Import it *in addition to*
+link:../jakarta-ee-bom/README.adoc[jakarta-ee-bom] in projects that use these libraries but do not inherit the
+Quarkus platform, for example portal modules that run on Quarkus but are built with `cui-java-parent`.
+
+Projects that inherit
+link:../../cui-java-bom/cui-java-parent/cui-quarkus-parent/README.adoc[cui-quarkus-parent] should *not* import it:
+the platform already manages these artifacts, and an import the project declares itself would win over the platform's
+versions and scopes.
+
+This module is part of the link:../README.adoc[jakarta-ee-parent] module.
+
+== Usage
+
+[source,xml]
+----
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>de.cuioss</groupId>
+            <artifactId>microprofile-bom</artifactId>
+            <version>${version.cui.parent}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+----
+
+This BOM includes managed dependencies for:
+
+* MicroProfile Health, Metrics, Config, REST Client and Context Propagation APIs
+* SmallRye Health, Config and Context Propagation
+* RESTEasy and RESTEasy MicroProfile
+
+== Coupling to Quarkus
+
+The `smallrye-config` and RESTEasy versions must equal the releases `io.quarkus:quarkus-bom` manages for the current
+`version.quarkus`. `.github/scripts/check-quarkus-alignment.py` asserts this on every pull request and before every
+release.

@@ -17,10 +17,9 @@ This BOM manages:
 It does *not* manage the Quarkus platform (`io.quarkus:quarkus-bom`) and it does *not*
 manage `quarkus-maven-plugin`. Both moved to `de.cuioss:cui-quarkus-parent`.
 
-The MicroProfile / smallrye-config alignment this module has always carried is unchanged: it
-comes from the `jakarta-ee-bom` parent and is part of this module's effective
-`dependencyManagement`, so an importer keeps the pinned `smallrye-config` that Quarkus'
-config-mapping augmentation needs.
+It no longer manages MicroProfile, `smallrye-config` or RESTEasy either. Those moved from the
+`jakarta-ee-bom` parent to link:../../microprofile-bom/README.adoc[microprofile-bom], so an importer
+takes them from the Quarkus platform it inherits.
 
 === Why the platform moved out
 

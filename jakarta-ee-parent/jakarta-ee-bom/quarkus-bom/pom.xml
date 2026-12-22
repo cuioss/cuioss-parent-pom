@@ -37,10 +37,9 @@
 
          Consumer contract: importing this BOM alone no longer manages io.quarkus artifacts.
          JSF-on-Quarkus consumers inherit de.cuioss:cui-quarkus-parent for the platform and
-         import this for the extensions. The MicroProfile / smallrye-config alignment this
-         module has always carried is unaffected: it comes from the jakarta-ee-bom PARENT and
-         is still part of this module's effective dependencyManagement, so an importer keeps
-         the pinned smallrye-config that Quarkus' config-mapping augmentation needs.
+         import this for the extensions. MicroProfile, smallrye-config and RESTEasy are no longer
+         part of this module either: they moved from the jakarta-ee-bom PARENT to
+         microprofile-bom, so an importer takes them from the platform it inherits.
          ============================================================================ -->
 
     <properties>

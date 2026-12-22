@@ -8,7 +8,7 @@
     <artifactId>java-ee-10-bom</artifactId>
     <packaging>pom</packaging>
     <name>java ee-10-bom (deprecated)</name>
-    <description>Deprecated: renamed to de.cuioss:jakarta-ee-bom. This alias only imports the new BOM.</description>
+    <description>Deprecated: split into de.cuioss:jakarta-ee-bom and de.cuioss:microprofile-bom. This alias only imports both.</description>
     <!-- Keeps consumers that still import the former name working until they switch. An import
          instead of a <relocation>, so that it does not depend on how a Maven version treats the
          relocation of an imported BOM. Do not add dependencies here; remove this module with the
@@ -18,6 +18,14 @@
             <dependency>
                 <groupId>de.cuioss</groupId>
                 <artifactId>jakarta-ee-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Was part of java-ee-10-bom, so the alias has to keep supplying it. -->
+            <dependency>
+                <groupId>de.cuioss</groupId>
+                <artifactId>microprofile-bom</artifactId>
                 <version>${project.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
