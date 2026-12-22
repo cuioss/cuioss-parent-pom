@@ -1,6 +1,6 @@
 = quarkus-bom
 
-Bundles the JSF-on-Quarkus extensions (MyFaces, OmniFaces, PrimeFaces). This Bill of
+Bundles the JSF-on-Quarkus extensions (MyFaces, OmniFaces). This Bill of
 Materials is imported *alongside*
 link:../../../cui-java-bom/cui-java-parent/cui-quarkus-parent/README.adoc[de.cuioss:cui-quarkus-parent],
 which supplies the Quarkus platform itself.
@@ -13,7 +13,6 @@ This BOM manages:
 
 * MyFaces Quarkus extension
 * Quarkus OmniFaces
-* Quarkus PrimeFaces
 
 It does *not* manage the Quarkus platform (`io.quarkus:quarkus-bom`) and it does *not*
 manage `quarkus-maven-plugin`. Both moved to `de.cuioss:cui-quarkus-parent`.
@@ -46,7 +45,7 @@ A JSF-on-Quarkus project inherits the Quarkus parent and imports this BOM:
 <parent>
     <groupId>de.cuioss</groupId>
     <artifactId>cui-quarkus-parent</artifactId>
-    <version>${version}</version>
+    <version>2.0.2</version> <!-- use the latest release -->
 </parent>
 
 <dependencyManagement>

@@ -27,7 +27,7 @@ toc::[]
 
 == Documentation
 
-* link:doc/Build.adoc[Build Information] - Building the project, reproducible builds, PlantUML
+* link:doc/Build.adoc[Build Information] - Building the project, reproducible builds
 * link:doc/open-rewrite-recipes.adoc[OpenRewrite Recipes] - Code modernization and formatting recipes (pre-commit profile)
 * link:doc/signing_key.adoc[Signing Keys] - Creating the GPG signing key for Maven Central
 

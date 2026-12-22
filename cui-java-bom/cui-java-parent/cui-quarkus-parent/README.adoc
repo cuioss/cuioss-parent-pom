@@ -84,7 +84,7 @@ release is never blocked. Drop the override once this parent has caught up.
 
 == JSF on Quarkus
 
-The JSF extensions (MyFaces, OmniFaces, PrimeFaces) are deliberately *not* part of this
+The JSF extensions (MyFaces, OmniFaces) are deliberately *not* part of this
 parent — non-JSF projects must not inherit them. They live in
 link:../../../jakarta-ee-parent/jakarta-ee-bom/quarkus-bom/README.adoc[de.cuioss:quarkus-bom],
 which is imported *alongside* this parent.

@@ -145,18 +145,6 @@
                 <version>${version.junit.jupiter}</version>
                 <scope>test</scope>
             </dependency>
-            <dependency>
-                <groupId>org.junit.jupiter</groupId>
-                <artifactId>junit-jupiter-migrationsupport</artifactId>
-                <version>${version.junit.jupiter}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.junit.vintage</groupId>
-                <artifactId>junit-vintage-engine</artifactId>
-                <version>${version.junit.jupiter}</version>
-                <scope>test</scope>
-            </dependency>
             <!-- JUnit Platform travels with Jupiter: since JUnit 6 the two share one version
                  number, so pinning them apart is how a Jupiter 6.x consumer ends up dragging in a
                  stale Platform transitively. Consumers used to re-declare this block themselves;
