@@ -49,6 +49,8 @@ import argparse
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -67,6 +69,28 @@ PINS = (
     ("version.org.jboss.resteasy.client", "org.jboss.resteasy", "resteasy-core"),
 )
 QUARKUS_CORE = ("io.quarkus", "quarkus-core")
+
+
+FETCH_ATTEMPTS = 4
+
+
+def _fetch(url: str) -> bytes:
+    """GET with a few retries. Maven Central answers shared CI runners with 429 now and
+    then, and a fail-closed gate must not block a release over one of those. A definite
+    answer such as 404 is not retried."""
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as resp:
+                return resp.read()
+        except OSError as exc:  # includes URLError, HTTPError and timeouts
+            if isinstance(exc, urllib.error.HTTPError) and exc.code != 429 and exc.code < 500:
+                raise
+            if attempt == FETCH_ATTEMPTS:
+                raise
+            delay = 5 * 2 ** (attempt - 1)
+            print(f"{url}: {exc}; retrying in {delay}s", file=sys.stderr)
+            time.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 class Undetermined(Exception):
@@ -192,8 +216,7 @@ def quarkus_managed_versions(quarkus_version: str) -> dict[str, str]:
     """groupId -> version io.quarkus:quarkus-bom:<version> manages, for each family in PINS."""
     url = QUARKUS_BOM_URL.format(v=quarkus_version)
     try:
-        with urllib.request.urlopen(url, timeout=60) as resp:
-            root = ET.fromstring(resp.read())
+        root = ET.fromstring(_fetch(url))
     except Exception as exc:  # network, 404, malformed - all are "cannot determine"
         raise Undetermined(f"could not fetch {url}: {exc}") from exc
     props = _properties(root)
