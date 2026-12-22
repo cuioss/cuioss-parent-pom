@@ -468,7 +468,9 @@
                     <configuration>
                         <generateReports>${maven.site.plugin.generateReports}</generateReports>
                         <generateSitemap>true</generateSitemap>
-                        <locales>en</locales>
+                        <!-- "default" renders into the site root. An explicit "en" renders into
+                             /en/ instead, which leaves the published site without a start page. -->
+                        <locales>default</locales>
                         <inputEncoding>UTF-8</inputEncoding>
                         <outputEncoding>UTF-8</outputEncoding>
                     </configuration>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assert the smallrye-config version matches the release Quarkus was built against.
+"""Assert the smallrye-config and RESTEasy versions match what Quarkus was built against.
 
 Why this exists
 ---------------
@@ -15,6 +15,9 @@ fails augmentation with
 
 The ``requireSameVersions`` enforcer guard cannot catch this: nothing is split, so it
 is correctly silent. Only this check does.
+
+RESTEasy is pinned the same way, through the ``resteasy-bom`` import, and has to follow the
+platform for the same reason.
 
 Two shapes are supported:
 
@@ -55,8 +58,14 @@ QUARKUS_BOM_URL = (
     "https://repo1.maven.org/maven2/io/quarkus/quarkus-bom/{v}/quarkus-bom-{v}.pom"
 )
 QUARKUS_PROP = "version.quarkus"
-SMALLRYE_PROP = "version.microprofile.config.impl.smallrye"
 SMALLRYE_GROUP = "io.smallrye.config"
+# Every family this BOM pins over the platform: (property, groupId, artifactId read from
+# io.quarkus:quarkus-bom). --check-resolved covers io.smallrye.config only: a consumer may
+# legitimately resolve another RESTEasy line in modules that do not run on Quarkus.
+PINS = (
+    ("version.microprofile.config.impl.smallrye", SMALLRYE_GROUP, "smallrye-config"),
+    ("version.org.jboss.resteasy.client", "org.jboss.resteasy", "resteasy-core"),
+)
 QUARKUS_CORE = ("io.quarkus", "quarkus-core")
 
 
@@ -179,8 +188,8 @@ def resolve_property(repo: Path, name: str) -> tuple[str, str]:
         return value, "inherited from the parent chain"
 
 
-def quarkus_smallrye_version(quarkus_version: str) -> str:
-    """The smallrye-config release io.quarkus:quarkus-bom:<version> manages."""
+def quarkus_managed_versions(quarkus_version: str) -> dict[str, str]:
+    """groupId -> version io.quarkus:quarkus-bom:<version> manages, for each family in PINS."""
     url = QUARKUS_BOM_URL.format(v=quarkus_version)
     try:
         with urllib.request.urlopen(url, timeout=60) as resp:
@@ -188,13 +197,18 @@ def quarkus_smallrye_version(quarkus_version: str) -> str:
     except Exception as exc:  # network, 404, malformed - all are "cannot determine"
         raise Undetermined(f"could not fetch {url}: {exc}") from exc
     props = _properties(root)
-    for dep in root.iter(NS + "dependency"):
-        if (
-            dep.findtext(NS + "groupId") == SMALLRYE_GROUP
-            and dep.findtext(NS + "artifactId") == "smallrye-config"
-        ):
-            return _deref((dep.findtext(NS + "version") or "").strip(), props)
-    raise Undetermined(f"quarkus-bom {quarkus_version} does not manage {SMALLRYE_GROUP}:smallrye-config")
+    managed = {
+        (dep.findtext(NS + "groupId"), dep.findtext(NS + "artifactId")):
+            _deref((dep.findtext(NS + "version") or "").strip(), props)
+        for dep in root.iter(NS + "dependency")
+    }
+    expected: dict[str, str] = {}
+    for _, group, artifact in PINS:
+        version = managed.get((group, artifact))
+        if not version:
+            raise Undetermined(f"quarkus-bom {quarkus_version} does not manage {group}:{artifact}")
+        expected[group] = version
+    return expected
 
 
 def resolved_versions(repo: Path) -> tuple[dict[str, set[str]], set[str]]:
@@ -234,22 +248,25 @@ def main() -> int:
 
     try:
         quarkus, quarkus_src = resolve_property(repo, QUARKUS_PROP)
-        expected = quarkus_smallrye_version(quarkus)
+        managed = quarkus_managed_versions(quarkus)
+        expected = managed[SMALLRYE_GROUP]
         print(f"quarkus            {quarkus}   ({quarkus_src})")
-        print(f"quarkus expects    {SMALLRYE_GROUP} {expected}")
 
         problems: list[str] = []
 
         # The declared pin is only relevant where the repo actually pins one.
-        try:
-            ours, ours_src = resolve_property(repo, SMALLRYE_PROP)
-            print(f"declared           {ours}   ({ours_src})")
-            if ours != expected:
-                problems.append(f"declared {SMALLRYE_PROP}={ours}, Quarkus {quarkus} expects {expected}")
-        except Undetermined as exc:
-            if not args.check_resolved:
-                raise
-            print(f"declared           (none: {exc})")
+        for prop, group, _ in PINS:
+            want = managed[group]
+            print(f"quarkus expects    {group} {want}")
+            try:
+                ours, ours_src = resolve_property(repo, prop)
+                print(f"declared           {ours}   ({ours_src})")
+                if ours != want:
+                    problems.append(f"declared {prop}={ours}, Quarkus {quarkus} expects {want}")
+            except Undetermined as exc:
+                if not args.check_resolved:
+                    raise
+                print(f"declared           (none: {exc})")
 
         if args.check_resolved:
             resolved, core = resolved_versions(repo)

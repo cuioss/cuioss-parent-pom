@@ -20,6 +20,10 @@ updates:
   # requireSameVersions guard cannot catch it, because nothing is split.
   # Bump this together with version.quarkus, never on its own.
   - dependency-name: "io.smallrye.config:*"
+  # Same coupling for RESTEasy: java-ee-10-bom's resteasy-bom import wins over the
+  # platform's entries. #1601 aligned it by hand and the auto-merged #1604 undid that a
+  # day later, which shipped in 2.0.0 and 2.0.1. Does not match org.jboss.resteasy.microprofile.
+  - dependency-name: "org.jboss.resteasy:*"
   # Maven 3.10.0 produces a Central bundle that the Central Portal rejects for modules
   # excluded from publishing (it failed the cui-http 3.2 release, cuioss/cui-http#270). Stay on
   # 3.9.x until https://github.com/mavenplugins/central-publishing-maven-plugin/issues/78

@@ -105,8 +105,9 @@ cui-parent-pom (root)
   - `dependency-review.yml`, `dependabot-auto-merge.yml`, `scorecards.yml` → their reusable counterparts
 - `quarkus-alignment.yml` is the exception: a repo-local workflow, not a thin caller. It runs
   `.github/scripts/check-quarkus-alignment.py`, which asserts that
-  `version.microprofile.config.impl.smallrye` (java-ee-10-bom) equals the smallrye-config
-  release `io.quarkus:quarkus-bom:${version.quarkus}` manages — a coupling nothing in the
+  `version.microprofile.config.impl.smallrye` and `version.org.jboss.resteasy.client`
+  (java-ee-10-bom) equal the smallrye-config and RESTEasy releases
+  `io.quarkus:quarkus-bom:${version.quarkus}` manages — a coupling nothing in the
   Maven build can see, because this repo resolves no dependencies. It runs on every PR and on
   the merge queue, and `release.yml` calls it as a `needs:` guard so the release job cannot
   start on a misaligned pair. The check fails closed: "cannot determine" blocks.
