@@ -5,7 +5,7 @@ Materials is imported *alongside*
 link:../../../cui-java-bom/cui-java-parent/cui-quarkus-parent/README.adoc[de.cuioss:cui-quarkus-parent],
 which supplies the Quarkus platform itself.
 
-This module is part of the link:../README.adoc[java-ee-10-bom] module.
+This module is part of the link:../README.adoc[jakarta-ee-bom] module.
 
 == Scope
 
@@ -19,7 +19,7 @@ It does *not* manage the Quarkus platform (`io.quarkus:quarkus-bom`) and it does
 manage `quarkus-maven-plugin`. Both moved to `de.cuioss:cui-quarkus-parent`.
 
 The MicroProfile / smallrye-config alignment this module has always carried is unchanged: it
-comes from the `java-ee-10-bom` parent and is part of this module's effective
+comes from the `jakarta-ee-bom` parent and is part of this module's effective
 `dependencyManagement`, so an importer keeps the pinned `smallrye-config` that Quarkus'
 config-mapping augmentation needs.
 

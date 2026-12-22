@@ -53,10 +53,11 @@ the generated release notes. Do **not** hand-run `release:prepare`/`release:perf
 cui-parent-pom (root)
 ├── cui-java-bom (Java dependency management)
 │   └── cui-java-parent (Parent POM for simple Java projects)
-└── java-ee-bom (Jakarta EE dependency management)
-    ├── java-ee-10-bom (Jakarta EE 10 module; forward-adopts some EE 11 APIs)
+└── jakarta-ee-parent (Jakarta EE dependency management)
+    ├── jakarta-ee-bom (Jakarta EE APIs, mostly EE 11 level; formerly java-ee-10-bom)
     │   └── quarkus-bom (Quarkus framework)
-    └── java-ee-orthogonal (Cross-cutting EE concerns)
+    ├── jakarta-ee-orthogonal (Cross-cutting EE concerns; formerly java-ee-orthogonal)
+    └── java-ee-10-bom, java-ee-orthogonal (Deprecated aliases importing the renamed BOMs)
 ```
 
 ### Key Design Patterns
@@ -105,7 +106,7 @@ cui-parent-pom (root)
   - `dependency-review.yml`, `dependabot-auto-merge.yml`, `scorecards.yml` → their reusable counterparts
 - `quarkus-alignment.yml` is the exception: a repo-local workflow, not a thin caller. It runs
   `.github/scripts/check-quarkus-alignment.py`, which asserts that
-  `version.microprofile.config.impl.smallrye` (java-ee-10-bom) equals the smallrye-config
+  `version.microprofile.config.impl.smallrye` (jakarta-ee-bom) equals the smallrye-config
   release `io.quarkus:quarkus-bom:${version.quarkus}` manages — a coupling nothing in the
   Maven build can see, because this repo resolves no dependencies. It runs on every PR and on
   the merge queue, and `release.yml` calls it as a `needs:` guard so the release job cannot

@@ -3,8 +3,8 @@
 
 Why this exists
 ---------------
-``java-ee-10-bom`` pins ``io.smallrye.config:*``, and ``quarkus-bom`` inherits
-``java-ee-10-bom`` as its *parent*, so those pins beat the ``io.quarkus:quarkus-bom``
+``jakarta-ee-bom`` pins ``io.smallrye.config:*``, and ``quarkus-bom`` inherits
+``jakarta-ee-bom`` as its *parent*, so those pins beat the ``io.quarkus:quarkus-bom``
 it imports. The version therefore has to equal the smallrye-config release Quarkus
 itself was built against. A *newer* one is not safe: Quarkus' deployment classes are
 compiled against one specific release, so even an internally coherent newer stack

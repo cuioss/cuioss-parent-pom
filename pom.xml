@@ -59,7 +59,7 @@
     </developers>
     <modules>
         <module>cui-java-bom</module>
-        <module>java-ee-bom</module>
+        <module>jakarta-ee-parent</module>
     </modules>
     <scm>
         <url>https://github.com/cuioss/cui-parent-pom/</url>
@@ -352,7 +352,7 @@
                                          Caveat: BouncyCastle does ship the occasional module-only
                                          patch (bcprov-jdk18on 1.85.2, bcpg-jdk18on 1.72.1/1.72.2), and
                                          quarkus-bom currently carries bcprov 1.85.2 against 1.85 for
-                                         the rest. java-ee-orthogonal therefore pins the whole trio it
+                                         the rest. jakarta-ee-orthogonal therefore pins the whole trio it
                                          uses (bcprov, bcpkix and its required bcutil) to one
                                          version.bouncycastle; revisit that pin when adopting a
                                          provider-only patch. -->

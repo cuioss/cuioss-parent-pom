@@ -23,7 +23,7 @@ toc::[]
 == Modules
 
 * link:cui-java-bom/README.adoc[cui-java-bom] - Java dependency management
-* link:java-ee-bom/README.adoc[java-ee-bom] - Jakarta EE dependency management
+* link:jakarta-ee-parent/README.adoc[jakarta-ee-parent] - Jakarta EE dependency management
 
 == Documentation
 
@@ -52,7 +52,8 @@ toc::[]
     <dependencies>
         <dependency>
             <groupId>de.cuioss</groupId>
-            <artifactId>java-ee-10-bom</artifactId>
+            <!-- named java-ee-10-bom up to and including 2.0.1 -->
+            <artifactId>jakarta-ee-bom</artifactId>
             <!-- version.cui.parent is set implicitly by cui-parent-pom; override only if needed -->
             <version>${version.cui.parent}</version>
             <type>pom</type>

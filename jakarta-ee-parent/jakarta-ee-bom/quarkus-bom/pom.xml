@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>de.cuioss</groupId>
-        <artifactId>java-ee-10-bom</artifactId>
+        <artifactId>jakarta-ee-bom</artifactId>
         <version>2.0-SNAPSHOT</version>
     </parent>
     <artifactId>quarkus-bom</artifactId>
@@ -38,7 +38,7 @@
          Consumer contract: importing this BOM alone no longer manages io.quarkus artifacts.
          JSF-on-Quarkus consumers inherit de.cuioss:cui-quarkus-parent for the platform and
          import this for the extensions. The MicroProfile / smallrye-config alignment this
-         module has always carried is unaffected: it comes from the java-ee-10-bom PARENT and
+         module has always carried is unaffected: it comes from the jakarta-ee-bom PARENT and
          is still part of this module's effective dependencyManagement, so an importer keeps
          the pinned smallrye-config that Quarkus' config-mapping augmentation needs.
          ============================================================================ -->

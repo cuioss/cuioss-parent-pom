@@ -1,4 +1,4 @@
-# Asserts that java-ee-10-bom's <version.microprofile.config.impl.smallrye> equals the
+# Asserts that jakarta-ee-bom's <version.microprofile.config.impl.smallrye> equals the
 # smallrye-config release io.quarkus:quarkus-bom:<version.quarkus> manages.
 #
 # Why a dedicated gate: the two values are hand-maintained in different modules and

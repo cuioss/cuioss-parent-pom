@@ -1,8 +1,8 @@
-= java-ee-orthogonal
+= jakarta-ee-orthogonal
 
 Libraries that are used in the jakarta-ee-context but are agnostic to the actual version. This module provides dependency management for common utilities and libraries that work across different Jakarta EE versions.
 
-This module is part of the link:../README.adoc[java-ee-bom] module.
+This module is part of the link:../README.adoc[jakarta-ee-parent] module.
 
 == Usage
 
@@ -14,7 +14,7 @@ To use this BOM in your project, add it to your dependencyManagement section:
     <dependencies>
         <dependency>
             <groupId>de.cuioss</groupId>
-            <artifactId>java-ee-orthogonal</artifactId>
+            <artifactId>jakarta-ee-orthogonal</artifactId>
             <version>${version}</version>
             <type>pom</type>
             <scope>import</scope>

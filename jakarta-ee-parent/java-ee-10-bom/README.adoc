@@ -1,0 +1,6 @@
+= java-ee-10-bom (deprecated)
+
+Renamed to link:../jakarta-ee-bom/README.adoc[jakarta-ee-bom]. This module only imports the new BOM, so that
+existing consumers keep working. It will be removed with the next major version.
+
+To migrate, change the `artifactId` of the import from `java-ee-10-bom` to `jakarta-ee-bom`.

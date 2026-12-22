@@ -1,0 +1,27 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.cuioss</groupId>
+        <artifactId>jakarta-ee-parent</artifactId>
+        <version>2.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>java-ee-10-bom</artifactId>
+    <packaging>pom</packaging>
+    <name>java ee-10-bom (deprecated)</name>
+    <description>Deprecated: renamed to de.cuioss:jakarta-ee-bom. This alias only imports the new BOM.</description>
+    <!-- Keeps consumers that still import the former name working until they switch. An import
+         instead of a <relocation>, so that it does not depend on how a Maven version treats the
+         relocation of an imported BOM. Do not add dependencies here; remove this module with the
+         next major version. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>de.cuioss</groupId>
+                <artifactId>jakarta-ee-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

@@ -1,0 +1,23 @@
+= jakarta ee parent
+
+Aggregates the Jakarta EE related BOMs. This module serves as a parent for Jakarta EE related Bill of Materials (BOM) modules, providing a unified entry point for Jakarta EE dependencies.
+
+This module is part of the link:../README.adoc[cui-parent-pom] project.
+
+== Modules
+
+This parent module includes the following submodules:
+
+* link:jakarta-ee-bom/README.adoc[jakarta-ee-bom]: Bundles all Jakarta EE related dependencies
+* link:jakarta-ee-orthogonal/README.adoc[jakarta-ee-orthogonal]: Libraries that are used in the Jakarta EE context but are agnostic to the actual version
+
+The former names link:java-ee-10-bom/README.adoc[java-ee-10-bom] and
+link:java-ee-orthogonal/README.adoc[java-ee-orthogonal] are deprecated aliases that only import the
+renamed BOMs. They will be removed with the next major version.
+
+== Usage
+
+This module is a pure aggregator/parent — it declares no managed dependencies of its own, and importing it as a BOM would import nothing (Maven does not import a BOM's submodules transitively). Import the concrete BOM(s) you need instead:
+
+* link:jakarta-ee-bom/README.adoc[jakarta-ee-bom]
+* link:jakarta-ee-orthogonal/README.adoc[jakarta-ee-orthogonal]
