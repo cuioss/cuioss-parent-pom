@@ -12,9 +12,14 @@ This parent module includes the following submodules:
 * link:microprofile-bom/README.adoc[microprofile-bom]: Bundles MicroProfile, SmallRye and RESTEasy for modules that do not inherit the Quarkus platform
 * link:jakarta-ee-orthogonal/README.adoc[jakarta-ee-orthogonal]: Libraries that are used in the Jakarta EE context but are agnostic to the actual version
 
-The former names link:java-ee-10-bom/README.adoc[java-ee-10-bom] and
-link:java-ee-orthogonal/README.adoc[java-ee-orthogonal] are deprecated aliases that only import their
-successors. They will be removed with the next major version.
+=== Migrating from the former names
+
+`java-ee-10-bom` and `java-ee-orthogonal` were published up to and including 2.1.0. Before updating to 2.2.0 or
+later, change the imports:
+
+* `java-ee-10-bom` becomes `jakarta-ee-bom`. Import `microprofile-bom` as well if the project uses MicroProfile,
+SmallRye or RESTEasy and does not inherit `cui-quarkus-parent`.
+* `java-ee-orthogonal` becomes `jakarta-ee-orthogonal`.
 
 == Usage
 

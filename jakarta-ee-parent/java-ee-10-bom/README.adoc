@@ -1,9 +1,0 @@
-= java-ee-10-bom (deprecated)
-
-Split into link:../jakarta-ee-bom/README.adoc[jakarta-ee-bom] and
-link:../microprofile-bom/README.adoc[microprofile-bom]. This module only imports both, so that existing consumers
-keep working. It will be removed with the next major version.
-
-To migrate, change the `artifactId` of the import from `java-ee-10-bom` to `jakarta-ee-bom`.
-Import `microprofile-bom` as well if the project uses MicroProfile, SmallRye or RESTEasy and does not inherit
-`cui-quarkus-parent`.
