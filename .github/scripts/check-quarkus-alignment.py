@@ -3,9 +3,9 @@
 
 Why this exists
 ---------------
-``jakarta-ee-bom`` pins ``io.smallrye.config:*``, and ``quarkus-bom`` inherits
-``jakarta-ee-bom`` as its *parent*, so those pins beat the ``io.quarkus:quarkus-bom``
-it imports. The version therefore has to equal the smallrye-config release Quarkus
+``microprofile-bom`` pins ``io.smallrye.config:*``, and a project that imports it takes
+those pins instead of the ones ``io.quarkus:quarkus-bom`` manages, because an import it
+declares itself outranks the inherited platform. The version therefore has to equal the smallrye-config release Quarkus
 itself was built against. A *newer* one is not safe: Quarkus' deployment classes are
 compiled against one specific release, so even an internally coherent newer stack
 fails augmentation with

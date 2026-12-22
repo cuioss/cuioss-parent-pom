@@ -20,7 +20,7 @@ updates:
   # requireSameVersions guard cannot catch it, because nothing is split.
   # Bump this together with version.quarkus, never on its own.
   - dependency-name: "io.smallrye.config:*"
-  # Same coupling for RESTEasy: jakarta-ee-bom's resteasy-bom import wins over the
+  # Same coupling for RESTEasy: microprofile-bom's resteasy-bom import wins over the
   # platform's entries. #1601 aligned it by hand and the auto-merged #1604 undid that a
   # day later, which shipped in 2.0.0 and 2.0.1. Does not match org.jboss.resteasy.microprofile.
   - dependency-name: "org.jboss.resteasy:*"
@@ -31,10 +31,12 @@ updates:
   - dependency-name: "org.apache.maven:apache-maven"
     versions: [">= 3.10.0"]
   # jakarta-ee-bom adopts CDI 4.1 from Jakarta EE 11 and
-  # pairs the API with Weld 5.x, which implements CDI 4.x. CDI 5 is post-EE 11 and
+  # pairs the API with Weld 6.x, which implements CDI 4.1. CDI 5 (Weld 7) is post-EE 11 and
   # must move together with its implementations and Quarkus, not as a lone API
   # bump (see #1481). Minor/patch updates within 4.x stay enabled.
   - dependency-name: "jakarta.enterprise:jakarta.enterprise.cdi-api"
+    update-types: ["version-update:semver-major"]
+  - dependency-name: "org.jboss.weld.se:weld-se-core"
     update-types: ["version-update:semver-major"]
 
 - package-ecosystem: github-actions

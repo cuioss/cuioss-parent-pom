@@ -118,8 +118,8 @@ would now see the split — which is why the block stays enumerated.
 
 #### (a) Quarkus alignment — smallrye-config and RESTEasy
 
-`jakarta-ee-bom` pins `io.smallrye.config:*`, and `quarkus-bom` inherits `jakarta-ee-bom` as
-its **parent**, so those pins win over the `io.quarkus:quarkus-bom` it imports. The version
+`microprofile-bom` pins `io.smallrye.config:*`, and a project that imports it takes those pins
+instead of the ones the inherited `io.quarkus:quarkus-bom` manages. The version
 must therefore equal the release Quarkus itself was built against. A *newer* one is not
 safe: Quarkus' deployment classes are compiled against one specific release, so even an
 internally coherent newer stack fails augmentation with
@@ -149,9 +149,9 @@ python3 .github/scripts/check-quarkus-alignment.py --repo .
 ```
 quarkus            4.0.2.1   (cui-java-bom/cui-java-parent/cui-quarkus-parent/pom.xml)
 quarkus expects    io.smallrye.config 4.2.2
-declared           4.2.2   (jakarta-ee-parent/jakarta-ee-bom/pom.xml)
+declared           4.2.2   (jakarta-ee-parent/microprofile-bom/pom.xml)
 quarkus expects    org.jboss.resteasy 7.0.5.Final
-declared           7.0.5.Final   (jakarta-ee-parent/jakarta-ee-bom/pom.xml)
+declared           7.0.5.Final   (jakarta-ee-parent/microprofile-bom/pom.xml)
 
 ALIGNED
 ```
@@ -187,7 +187,7 @@ Dependabot PR raising it anyway, that ignore entry has been lost; restore it.
 #### (b) Downstream smoke build — a real Quarkus consumer
 
 The alignment check covers the one artifact that has burned us twice. It does **not** cover
-the other ~24 entries `jakarta-ee-bom` and `quarkus-bom` both manage. Build a real Quarkus
+the other entries `jakarta-ee-bom` and `quarkus-bom` both manage. Build a real Quarkus
 consumer against the candidate.
 
 `cui-reference-documentation` is the right canary: it is Quarkus-based and imports both
@@ -221,7 +221,7 @@ Three details in there are load-bearing — each replaces a step that went wrong
 - **`-Dversion.cui.parent="$RC"` is not optional.** The canary *inherits* `version.cui.parent`
   rather than declaring it, and imports `jakarta-ee-bom`, `quarkus-bom` and
   `jakarta-ee-orthogonal` with it. Editing only `<parent>` leaves it at the last *released*
-  value, so the canary imports the released BOMs — the ones carrying the smallrye pin —
+  value, so the canary imports the released BOMs
   instead of the candidate, and passes while testing the wrong thing. Confirm with
   `./mvnw -q -N help:evaluate -Dexpression=version.cui.parent -DforceStdout` in the canary:
   without the flag it prints the previous release.

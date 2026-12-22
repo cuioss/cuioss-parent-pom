@@ -1,4 +1,4 @@
-# Asserts that jakarta-ee-bom's smallrye-config and RESTEasy pins equal the releases
+# Asserts that microprofile-bom's smallrye-config and RESTEasy pins equal the releases
 # io.quarkus:quarkus-bom:<version.quarkus> manages.
 #
 # Why a dedicated gate: these values are hand-maintained in different modules and

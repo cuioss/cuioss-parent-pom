@@ -63,6 +63,10 @@ toc::[]
 </dependencyManagement>
 ----
 
+MicroProfile, SmallRye and RESTEasy are in a BOM of their own,
+link:jakarta-ee-parent/microprofile-bom/README.adoc[microprofile-bom]. Projects that inherit
+`cui-quarkus-parent` take them from the Quarkus platform instead.
+
 == Usage for Quarkus modules
 
 Quarkus projects inherit `cui-quarkus-parent` instead of `cui-java-parent`. It supplies
