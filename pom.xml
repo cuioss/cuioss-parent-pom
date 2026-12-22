@@ -103,6 +103,10 @@
         <version.cui.parent>2.0.0</version.cui.parent>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Default empty argLine so Surefire's @{argLine} late replacement resolves even without
+             JaCoCo; jacoco:prepare-agent overwrites it with the agent when active. -->
+        <argLine />
+
         <maven.assembly.plugin.version>3.8.0</maven.assembly.plugin.version>
         <maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -499,7 +503,7 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${maven.surefire.plugin.version}</version>
                     <configuration>
-                        <argLine>-Xms64m -Xmx1024m</argLine>
+                        <argLine>@{argLine} -Xms64m -Xmx1024m</argLine>
                         <redirectTestOutputToFile>true</redirectTestOutputToFile>
                         <printSummary>true</printSummary>
                         <trimStackTrace>false</trimStackTrace>
