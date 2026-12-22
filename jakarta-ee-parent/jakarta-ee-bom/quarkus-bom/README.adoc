@@ -44,7 +44,7 @@ A JSF-on-Quarkus project inherits the Quarkus parent and imports this BOM:
 <parent>
     <groupId>de.cuioss</groupId>
     <artifactId>cui-quarkus-parent</artifactId>
-    <version>2.0.2</version> <!-- use the latest release -->
+    <version>2.1.0</version> <!-- use the latest release -->
 </parent>
 
 <dependencyManagement>
