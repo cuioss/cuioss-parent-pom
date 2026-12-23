@@ -56,8 +56,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 NS = "{http://maven.apache.org/POM/4.0.0}"
-QUARKUS_BOM_URL = (
-    "https://repo1.maven.org/maven2/io/quarkus/quarkus-bom/{v}/quarkus-bom-{v}.pom"
+QUARKUS_BOM_PATH = "io/quarkus/quarkus-bom/{v}/quarkus-bom-{v}.pom"
+# Maven Central first, then Google's mirror of it. Central refuses (HTTP 429) many requests
+# from GitHub's AWS runners for longer than the retries below last. The mirror picks up new
+# releases once a night, so it cannot replace Central.
+REPOSITORIES = (
+    "https://repo1.maven.org/maven2/",
+    "https://maven-central.storage-download.googleapis.com/maven2/",
 )
 QUARKUS_PROP = "version.quarkus"
 SMALLRYE_GROUP = "io.smallrye.config"
@@ -74,22 +79,29 @@ QUARKUS_CORE = ("io.quarkus", "quarkus-core")
 FETCH_ATTEMPTS = 4
 
 
-def _fetch(url: str) -> bytes:
-    """GET with a few retries. Maven Central answers shared CI runners with 429 now and
-    then, and a fail-closed gate must not block a release over one of those. A definite
-    answer such as 404 is not retried."""
+def _fetch(path: str) -> bytes:
+    """GET ``path`` from the first repository that answers, with a few retries.
+
+    A fail-closed gate must not block a release because Central throttles a runner. An
+    attempt asks every repository; only when each of them gave a definite answer such as
+    404 is there nothing left to wait for."""
     for attempt in range(1, FETCH_ATTEMPTS + 1):
-        try:
-            with urllib.request.urlopen(url, timeout=60) as resp:
-                return resp.read()
-        except OSError as exc:  # includes URLError, HTTPError and timeouts
-            if isinstance(exc, urllib.error.HTTPError) and exc.code != 429 and exc.code < 500:
-                raise
-            if attempt == FETCH_ATTEMPTS:
-                raise
-            delay = 5 * 2 ** (attempt - 1)
-            print(f"{url}: {exc}; retrying in {delay}s", file=sys.stderr)
-            time.sleep(delay)
+        failures: list[str] = []
+        transient = False
+        for repository in REPOSITORIES:
+            try:
+                with urllib.request.urlopen(repository + path, timeout=60) as resp:
+                    return resp.read()
+            except OSError as exc:  # includes URLError, HTTPError and timeouts
+                failures.append(f"{repository}{path}: {exc}")
+                if not isinstance(exc, urllib.error.HTTPError) or exc.code == 429 or exc.code >= 500:
+                    transient = True
+        message = "; ".join(failures)
+        if not transient or attempt == FETCH_ATTEMPTS:
+            raise OSError(message)
+        delay = 5 * 2 ** (attempt - 1)
+        print(f"{message}; retrying in {delay}s", file=sys.stderr)
+        time.sleep(delay)
     raise AssertionError("unreachable")
 
 
@@ -214,11 +226,11 @@ def resolve_property(repo: Path, name: str) -> tuple[str, str]:
 
 def quarkus_managed_versions(quarkus_version: str) -> dict[str, str]:
     """groupId -> version io.quarkus:quarkus-bom:<version> manages, for each family in PINS."""
-    url = QUARKUS_BOM_URL.format(v=quarkus_version)
+    path = QUARKUS_BOM_PATH.format(v=quarkus_version)
     try:
-        root = ET.fromstring(_fetch(url))
+        root = ET.fromstring(_fetch(path))
     except Exception as exc:  # network, 404, malformed - all are "cannot determine"
-        raise Undetermined(f"could not fetch {url}: {exc}") from exc
+        raise Undetermined(f"could not fetch {path}: {exc}") from exc
     props = _properties(root)
     managed = {
         (dep.findtext(NS + "groupId"), dep.findtext(NS + "artifactId")):
