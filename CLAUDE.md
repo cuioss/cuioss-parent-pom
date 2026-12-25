@@ -93,8 +93,8 @@ cui-parent-pom (root)
 ### CI/CD Integration
 
 - GitHub Actions workflows are **thin callers** to the reusable workflows in
-  `cuioss/cuioss-organization` (pinned by SHA, currently `v0.47.0`). Per-repo configuration
-  lives in `.github/project.yml`.
+  `cuioss/cuioss-organization`, pinned by SHA. Per-repo configuration lives in
+  `.github/project.yml`.
   - `maven.yml` → `reusable-maven-build.yml` (build + Sonar + snapshot deploy; path filtering handled inside the reusable workflow)
   - `release.yml` → `reusable-maven-release.yml` (triggered by a merged `project.yml` change)
   - `dependency-review.yml`, `dependabot-auto-merge.yml`, `scorecards.yml` → their reusable counterparts
