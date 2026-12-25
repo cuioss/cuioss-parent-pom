@@ -31,6 +31,8 @@ github-automation:
 # the suffix these three are silently skipped on every release - reported as "no changes
 # needed", indistinguishable from already-current. That is how cui-reference-documentation
 # ended up two releases behind.
+# A suffix that starts with "version." is a property instead: that consumer has a parent of its own
+# and only imports the BOMs, with this property as their version.
 # An "<owner>/" prefix names a consumer in another organisation (a bare repo is a cuioss
 # repository). Propagation to such a consumer uses that organisation's own release App, whose
 # credentials live in cuioss as RELEASE_APP_ID_<OWNER> / RELEASE_APP_PRIVATE_KEY_<OWNER>
@@ -53,6 +55,7 @@ consumers:
   - cui-test-value-objects
   - cui-workflow
   - git-document-repository
+  - nifi-extensions:version.cui.parent
   - TokenSheriff:cui-quarkus-parent
   - API-Sheriff:cui-quarkus-parent
   - plan-marshall/pm-mcp-parent:cui-quarkus-parent
