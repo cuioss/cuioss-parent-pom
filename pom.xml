@@ -152,9 +152,10 @@
         <!-- Needed for js / css -->
         <version.frontend-maven-plugin>2.0.2</version.frontend-maven-plugin>
         <!-- The node/npm toolchain frontend-maven-plugin downloads. Owned here so the org runs one
-             toolchain instead of a different one per repo. Node 22 is the active LTS line. -->
-        <frontend.node.version>v22.23.1</frontend.node.version>
-        <frontend.npm.version>10.9.2</frontend.npm.version>
+             toolchain instead of a different one per repo. Node 26 is the active LTS line; the npm version is
+             the one it ships with (https://nodejs.org/dist/index.json). -->
+        <frontend.node.version>v26.15.1</frontend.node.version>
+        <frontend.npm.version>11.21.3</frontend.npm.version>
         <open.rewrite.maven.plugin.version>6.46.1</open.rewrite.maven.plugin.version>
         <rewrite-testing-frameworks.version>3.44.0</rewrite-testing-frameworks.version>
         <rewrite-migrate-java.version>3.42.1</rewrite-migrate-java.version>
