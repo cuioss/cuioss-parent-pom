@@ -6,6 +6,34 @@ excluded because they contain `RenameUnderscoreIdentifier` (which rewrites Java 
 source) and `JavaUtilAPIs` (whose `UseMapOf` produces non-compiling output). The build target is moved to Java 25 with
 `UpgradeBuildToJava25`, and the remaining Java 25 migration recipes are listed individually.
 
+== A Module Below the Java 25 Baseline
+
+A module can be compiled for a lower Java level on purpose, for example a library that Java 21
+applications consume. Such a module sets two properties in its `pom.xml`, to the same value:
+
+[source,xml]
+----
+<properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <cui.rewrite.java.level>21</cui.rewrite.java.level>
+</properties>
+----
+
+`maven.compiler.release` is the level the compiler builds for. `cui.rewrite.java.level` is the
+level the `pre-commit` profile moves the module to: the profile activates the recipe
+`org.openrewrite.java.migrate.UpgradeBuildToJava${cui.rewrite.java.level}`. The default is `25`.
+
+Without the second property the `pre-commit` run undoes the first. `UpgradeBuildToJava25` rewrites
+`maven.compiler.release` in the module's `pom.xml` back to `25`, and it marks the module's sources
+as Java 25. The Java 25 API migrations (`MigrateProcessWaitForDuration`,
+`MigrateInflaterDeflaterToClose`, `MigrateStringReaderToReaderOf`) apply to sources with that mark
+only; they then rewrite the code to API that the lower level does not have, such as
+`Inflater.close()`.
+
+The valid values are the levels for which the recipe exists: `17`, `21` and `25`. The property is
+read per module, so one reactor can hold modules of different levels. The build itself still
+needs JDK 25: the property changes what a module is compiled for, not what Maven runs on.
+
 == Pre-Commit Profile
 
 The project includes a `pre-commit` profile that combines license header management and code formatting in a single command:
@@ -27,7 +55,7 @@ This profile applies all the recipes listed below and also manages license heade
     <recipe>de.cuioss.rewrite.logging.CuiLoggerStandardsRecipe</recipe>
     <recipe>de.cuioss.rewrite.logging.CuiLogRecordPatternRecipe</recipe>
     <recipe>de.cuioss.rewrite.logging.InvalidExceptionUsageRecipe</recipe>
-    <recipe>org.openrewrite.java.migrate.UpgradeBuildToJava25</recipe>
+    <recipe>org.openrewrite.java.migrate.UpgradeBuildToJava${cui.rewrite.java.level}</recipe>
     <recipe>org.openrewrite.java.migrate.RemoveSecurityManager</recipe>
     <recipe>org.openrewrite.java.migrate.AccessController</recipe>
     <recipe>org.openrewrite.java.migrate.RemoveSecurityPolicy</recipe>
