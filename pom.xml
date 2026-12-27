@@ -142,6 +142,17 @@
         <!-- Maven compiler Plugin. Uses the standard Maven compiler property so descendant
              projects can override it with the usual convention; 25 is the baseline. -->
         <maven.compiler.release>25</maven.compiler.release>
+        <!-- The Java level the pre-commit profile's OpenRewrite run moves a module to: it selects
+             the recipe org.openrewrite.java.migrate.UpgradeBuildToJava<level>. That recipe rewrites
+             every lower Java level in the module's pom.xml to this one and marks the module's
+             sources with it, which in turn lets the Java 25 API migrations of the profile apply.
+             A module that is compiled for a lower level on purpose, such as a library that
+             Java 21 applications consume, sets this property next to maven.compiler.release, to
+             the same value. Without it the pre-commit run rewrites its maven.compiler.release
+             back to 25 and migrates its code to API that exists from Java 25 only.
+             Valid values are those for which the recipe exists: 17, 21, 25.
+             See doc/open-rewrite-recipes.adoc. -->
+        <cui.rewrite.java.level>25</cui.rewrite.java.level>
         <!-- Sonatype -->
         <sonar.organization>cuioss-github</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>

@@ -278,8 +278,14 @@
                                      The composites also upgrade plugin versions and run JavaUtilAPIs, whose
                                      transitive UseMapOf emits non-compiling output (nulls in Map.of(), missing
                                      HashMap import) - see TokenSheriff PR #577, API-Sheriff, and pm-mcp-parent.
-                                     Use UpgradeBuildToJava25 and the individual Java 25 recipes instead. -->
-                                <recipe>org.openrewrite.java.migrate.UpgradeBuildToJava25</recipe>
+                                     Use UpgradeBuildToJava25 and the individual Java 25 recipes instead.
+                                     The level is a property, cui.rewrite.java.level (default 25), so
+                                     that a module compiled for a lower level on purpose is left at
+                                     it. The Java 25 migrations below (MigrateProcessWaitForDuration,
+                                     MigrateInflaterDeflaterToClose, MigrateStringReaderToReaderOf)
+                                     apply to sources marked Java 25 or later only, and it is this
+                                     recipe that sets the mark: with a lower level they do nothing. -->
+                                <recipe>org.openrewrite.java.migrate.UpgradeBuildToJava${cui.rewrite.java.level}</recipe>
                                 <recipe>org.openrewrite.java.migrate.RemoveSecurityManager</recipe>
                                 <recipe>org.openrewrite.java.migrate.AccessController</recipe>
                                 <recipe>org.openrewrite.java.migrate.RemoveSecurityPolicy</recipe>
