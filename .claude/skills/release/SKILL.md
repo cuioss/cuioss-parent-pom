@@ -33,11 +33,12 @@ Central deploy, GitHub release creation, and — because `pages.deploy-at-releas
 documentation pages deploy.
 
 This is a **POM-and-BOM aggregator** — there is no Java source, no tests, and no
-integration/e2e suites. Two PR gating checks run: the **Maven Build** matrix (Java 25/27) and
+integration/e2e suites. Two checks run on the PR: the **Maven Build** matrix (Java 25/27) and
 **Quarkus Alignment** (the smallrye-config/Quarkus pairing from Step 2b, run again by CI).
+Only `build / conclusion` is a required status check, so wait for **Quarkus Alignment** yourself.
 
 Observed timings:
-- PR gating checks (**Maven Build**, **Quarkus Alignment**): typically **~1–3 min** (validate
+- PR checks (**Maven Build**, **Quarkus Alignment**): typically **~1–3 min** (validate
   + enforcer only, no tests; the alignment check is one POM fetch).
 - Release workflow: **~5 min**, but Maven Central propagation, the GitHub release publish, and
   the pages deploy can lag → allow **up to ~30 min** before treating it as stuck.
@@ -83,9 +84,8 @@ Confirm the working tree is clean (`git status --porcelain`) before branching.
 
 ### Step 2b — Pre-release regression gate (do NOT skip)
 
-This BOM is consumed by every cuioss repo, so a bad version reaches all of them at once.
-Regressions have shipped this way; all were cheap to catch here and expensive to catch
-downstream. Run all three checks **before** branching, from the BOM checkout root.
+This BOM is consumed by every cuioss repo, so a bad version reaches all of them at once, and
+is far cheaper to catch here than downstream. Run all three checks **before** branching, from the BOM checkout root.
 
 #### What can go wrong (three distinct modes)
 
@@ -99,22 +99,15 @@ green for every one of these. None is caught by `./mvnw verify` here.
 | 3 | **Over-broad family block** — a `requireSameVersions` groupId that is not one product | `requireSameVersions` fires and is **wrong**; no pin can satisfy it | (c) only |
 
 Mode 3 is the nastiest: the rule itself is the defect, every consumer is blocked at
-`validate`, and the fix must be released from here before anyone can build. It shipped
-twice — `org.jboss.resteasy:*` (`resteasy-tracing-api` is from the separately released
-`resteasy-extensions`, max `2.0.2.Final`) and `org.bouncycastle:*` (FIPS, `lts8on` and the
-legacy JDK lines version independently, and `quarkus-bom` manages `bc-fips` alongside the
-`jdk18on` line).
+`validate`, and the fix must be released from here before anyone can build. Two groupIds that
+cannot be a wildcard block: `org.jboss.resteasy:*` (`resteasy-tracing-api` comes from the
+separately released `resteasy-extensions`, max `2.0.2.Final`, so the RESTEasy block stays
+enumerated) and `org.bouncycastle:*` (the FIPS, `lts8on` and legacy JDK lines version
+independently, and `quarkus-bom` manages `bc-fips` alongside the `jdk18on` line).
 
-**Do not rely on the canary for mode 3.** Coverage there is incidental: when this was
-investigated, `cui-reference-documentation` resolved RESTEasy on the **7.x** line — where
-`resteasy-jackson2-provider` marked `resteasy-tracing-api` `<optional>true</optional>` up to
-`7.0.2.Final`, so the break was invisible — and resolved **zero** `org.bouncycastle`
-artifacts. Check (c) is metadata-based and needs no consumer, which is why it is the reliable
-one.
-
-`7.0.3.Final` dropped that flag again. The dependency still resolves: its version comes from
-the provider's parent chain (`resteasy-dependencies` BOM, `2.0.2.Final`), so a wildcard block
-would now see the split — which is why the block stays enumerated.
+**Do not rely on the canary for mode 3.** Its coverage is incidental: it may resolve neither
+family in a form that shows the split. Check (c) is metadata-based and needs no consumer, which
+is why it is the reliable one.
 
 #### (a) Quarkus alignment — smallrye-config and RESTEasy
 
@@ -216,7 +209,7 @@ VSET=(-B -q versions:set -DprocessAllModules=true -DgenerateBackupPoms=false
 (cd "$CANARY" && ./mvnw -B clean verify -Dversion.cui.parent="$RC")   # must be BUILD SUCCESS
 ```
 
-Three details in there are load-bearing — each replaces a step that went wrong in practice:
+Three details in there are load-bearing:
 
 - **`-Dversion.cui.parent="$RC"` is not optional.** The canary *inherits* `version.cui.parent`
   rather than declaring it, and imports `jakarta-ee-bom`, `quarkus-bom` and
@@ -225,10 +218,9 @@ Three details in there are load-bearing — each replaces a step that went wrong
   instead of the candidate, and passes while testing the wrong thing. Confirm with
   `./mvnw -q -N help:evaluate -Dexpression=version.cui.parent -DforceStdout` in the canary:
   without the flag it prints the previous release.
-- **The module list is derived, not typed.** A hand-kept list drifted twice: it omitted
-  `cui-quarkus-parent` (the canary's actual parent — the build could not resolve it), and it
-  named the root `cuioss-parent-pom` when its artifactId is `cui-parent-pom`, so the purge
-  never removed the root candidate. The repo name is not the artifactId.
+- **The module list is derived, not typed.** A hand-kept list drifts, and the repo name is not
+  the artifactId: the root is `cui-parent-pom`, so a typed `cuioss-parent-pom` would leave the
+  root candidate in the local repository.
 - **`-DupdateBuildOutputTimestampPolicy=never`.** `versions:set` otherwise rewrites
   `project.build.outputTimestamp` to *now* on every run, which setting the version back
   cannot undo — the tree stays dirty and the clean-tree check below fails for a reason
@@ -283,10 +275,6 @@ python3 .claude/skills/release/check-family-blocks.py --repo .
 | 1 | **a block is unsatisfiable** — narrow it before releasing (see below) |
 | 2 | **could not determine** — also blocking |
 
-Run against the pre-fix pom it reports `[BROKEN] org.jboss.resteasy:*` naming
-`resteasy-tracing-api → 2.0.2.Final`, and `[BROKEN] org.bouncycastle:*` naming the FIPS and
-`lts8on` outliers — i.e. it catches both shipped regressions.
-
 **When a block comes back BROKEN**, the fix is always to narrow it, never to delete it:
 
 1. Find the real family boundary — the upstream BOM is the authority (`resteasy-bom` never
@@ -320,8 +308,6 @@ git checkout main && git pull --ff-only origin main
 ```
 
 ### Step 4 — Create the release branch
-Branch prefix **must** be a CI-accepted prefix (`main`, `feature/*`, `fix/*`, `chore/*`,
-`release/*`, `dependabot/**`) or the Maven Build check skips and auto-merge is blocked:
 ```bash
 git checkout -b chore/release_<version>
 ```
@@ -352,7 +338,7 @@ gh pr create --repo cuioss/cuioss-parent-pom --base main \
 Apply the **`skip-bot-review`** label (via `--label "skip-bot-review"` on `gh pr create`, or
 `gh pr edit <pr#> --add-label "skip-bot-review"` if the PR already exists). A mechanical
 release-prep PR only changes the `project.yml` version and the README sample — no bot review is
-necessary, and the label suppresses the automated reviewers (CodeRabbit / Sourcery).
+necessary, and the label suppresses CodeRabbit and cuioss-review-bot.
 
 ### Step 7 — Wait for PR checks (~1–3 min)
 ```bash
@@ -363,7 +349,7 @@ gh pr checks <pr#> --repo cuioss/cuioss-parent-pom --watch
 - If a check fails, read the failing run's log (`gh run view <id> --log-failed`), fix on the
   branch, push, re-wait. **Never** merge a red PR.
 - If the automated reviewer or a human leaves comments (`gh pr view <pr#> --comments`), address
-  them per the PR-comment protocol in `CLAUDE.md`: reply to and resolve every comment; ask the
+  them per the review-comment protocol in `AGENTS.md` (Git Workflow): reply to and resolve every comment; ask the
   user when uncertain.
 
 ### Step 9 — Merge → release starts automatically
@@ -477,8 +463,6 @@ collapsed/removed during note reformatting.
   minor floor.
 - Always update the **README parent sample version** in the same PR; never touch
   `version.cui.parent` (auto-bumped by the release plugin).
-- Branch prefix **must** be `chore/` (or another CI-accepted prefix) or the build check skips
-  and auto-merge is blocked.
 - Never merge a red PR; fix and re-wait.
 - **Run all three Step 2b checks every time.** A bad BOM version fans out to every cuioss
   repo within minutes of the release, and this repo's own build is green for all three
